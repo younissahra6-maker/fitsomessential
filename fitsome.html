@@ -1,0 +1,2066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fitsom Essentials — Premium Supplements</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════════ */
+:root {
+  --bg: #f5f5f0;
+  --bg2: #eeeee8;
+  --white: #ffffff;
+  --surface: #fafaf7;
+  --border: #e0e0d8;
+  --border2: #d4d4cb;
+  --text: #1a1a18;
+  --text2: #4a4a44;
+  --muted: #8a8a80;
+  --accent: #111111;
+  --accent2: #333333;
+  --accent-light: #d8d8d8;
+  --accent-xlight: #f5f5f5;
+  --orange: #e07b39;
+  --orange-light: #fef0e6;
+  --red: #c0392b;
+  --red-light: #fdecea;
+  --gold: #d4a017;
+  --gold-light: #fdf7e3;
+  --blue: #2471a3;
+  --blue-light: #ebf5fb;
+  --green: #27ae60;
+  --green-light: #eafaf1;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --shadow: 0 2px 12px rgba(0,0,0,0.07);
+  --shadow-md: 0 6px 24px rgba(0,0,0,0.10);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,0.13);
+
+  /* Responsive spacing */
+  --page-px: 28px;
+  --header-h: 74px;
+}
+@media (max-width: 768px) {
+  :root {
+    --page-px: 16px;
+    --header-h: 62px;
+  }
+}
+@media (max-width: 480px) {
+  :root { --page-px: 12px; }
+}
+
+/* ═══════════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════════ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+button, input, select, textarea { font-family: inherit; }
+a { text-decoration: none; color: inherit; }
+
+/* ═══════════════════════════════════════════════
+   TOPBAR
+═══════════════════════════════════════════════ */
+.topbar {
+  background: var(--accent);
+  color: #fff;
+  padding: 8px 0;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.topbar span { opacity: 0.75; margin: 0 10px; }
+.topbar strong { opacity: 1; }
+@media (max-width: 600px) {
+  .topbar { font-size: 0.7rem; }
+  .topbar span { margin: 0 6px; }
+  /* Hide middle item on very small screens */
+  .topbar .hide-xs { display: none; }
+}
+
+/* ═══════════════════════════════════════════════
+   HEADER
+═══════════════════════════════════════════════ */
+header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: var(--shadow);
+}
+.header-main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 12px var(--page-px);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: var(--header-h);
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.logo-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: 1rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+.logo-mark img { width: 100%; height: 100%; object-fit: cover; }
+.logo-text {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: 1.3rem;
+  color: var(--text);
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+}
+.logo-text span { color: var(--accent); }
+
+/* Search */
+.search-wrap {
+  flex: 1;
+  max-width: 540px;
+  position: relative;
+}
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: var(--bg);
+  border: 1.5px solid var(--border2);
+  border-radius: 40px;
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.search-bar:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(17,17,17,0.09);
+  border-radius: 20px 20px 0 0;
+}
+.search-bar input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  padding: 10px 16px;
+  font-size: 0.88rem;
+  color: var(--text);
+  min-width: 0;
+}
+.search-bar input::placeholder { color: var(--muted); }
+.search-btn {
+  background: var(--accent);
+  border: none;
+  cursor: pointer;
+  padding: 10px 18px;
+  color: #fff;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  flex-shrink: 0;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+.search-btn:hover { background: var(--accent2); }
+.search-suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--white);
+  border: 1.5px solid var(--accent);
+  border-top: none;
+  border-radius: 0 0 16px 16px;
+  z-index: 999;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  display: none;
+}
+.search-suggestions.open { display: block; }
+.suggestion-item {
+  padding: 10px 16px;
+  font-size: 0.83rem;
+  color: var(--text2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+.suggestion-item:last-child { border-bottom: none; }
+.suggestion-item:hover { background: var(--accent-xlight); color: var(--accent); }
+.suggestion-item svg { flex-shrink: 0; color: var(--muted); }
+.suggestion-item strong { color: var(--accent); }
+
+/* Header actions */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.hdr-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 30px;
+  border: 1.5px solid var(--border2);
+  background: var(--white);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text2);
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.hdr-btn:hover { border-color: var(--accent); color: var(--accent); }
+.hdr-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.hdr-btn.primary:hover { background: var(--accent2); border-color: var(--accent2); }
+
+/* Cart header button */
+.cart-hdr-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 30px;
+  border: 1.5px solid var(--border2);
+  background: var(--white);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text2);
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.cart-hdr-btn:hover { border-color: var(--accent); color: var(--accent); }
+.cart-badge {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  min-width: 18px;
+  height: 18px;
+  background: var(--red);
+  color: #fff;
+  border-radius: 20px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  border: 2px solid var(--white);
+  opacity: 0;
+  transform: scale(0);
+  transition: opacity 0.2s, transform 0.25s cubic-bezier(.22,1,.36,1);
+}
+.cart-badge.visible { opacity: 1; transform: scale(1); }
+.cart-badge.pop { animation: badgePop 0.35s cubic-bezier(.22,1,.36,1); }
+@keyframes badgePop { 0%{transform:scale(1);} 40%{transform:scale(1.5);} 100%{transform:scale(1);} }
+
+/* Auth buttons */
+.auth-btn-login {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 14px; border-radius: 30px;
+  border: 1.5px solid var(--border2); background: var(--white);
+  cursor: pointer; font-size: 0.8rem; font-weight: 600; color: var(--text2);
+  transition: all 0.2s; white-space: nowrap;
+}
+.auth-btn-login:hover { border-color: var(--accent); color: var(--accent); }
+.auth-btn-signup {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 14px; border-radius: 30px;
+  border: 1.5px solid var(--accent); background: var(--accent);
+  cursor: pointer; font-size: 0.8rem; font-weight: 700; color: #fff;
+  transition: all 0.2s; white-space: nowrap;
+}
+.auth-btn-signup:hover { background: var(--accent2); border-color: var(--accent2); }
+.user-greeting { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 600; color: var(--text2); }
+.user-avatar-sm {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem; font-weight: 800; flex-shrink: 0;
+}
+.auth-logout-btn {
+  padding: 7px 12px; border-radius: 20px; border: 1.5px solid var(--border2);
+  background: var(--white); font-size: 0.75rem; font-weight: 600;
+  color: var(--muted); cursor: pointer; transition: all 0.2s;
+}
+.auth-logout-btn:hover { border-color: var(--red); color: var(--red); }
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: 1.5px solid var(--border2);
+  padding: 9px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.hamburger span {
+  display: block; width: 18px; height: 2px;
+  background: var(--text2); border-radius: 2px; transition: all 0.3s;
+}
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE HEADER BREAKPOINTS
+═══════════════════════════════════════════════ */
+/* Tablet: hide some nav buttons */
+@media (max-width: 1024px) {
+  .header-actions .hdr-btn.wa-hdr-btn { display: none; }
+}
+/* Mobile: hide search & auth, show hamburger */
+@media (max-width: 768px) {
+  .search-wrap { display: none; }
+  .hamburger { display: flex; }
+  .auth-btn-login,
+  .auth-btn-signup { display: none; }
+  #authUserArea { display: none !important; }
+  .hdr-btn:not(.primary):not(.cart-hdr-btn) { display: none; }
+  /* Keep cart & hamburger only */
+}
+@media (max-width: 380px) {
+  .logo-text { font-size: 1.1rem; }
+  .logo-mark { width: 36px; height: 36px; }
+  .cart-hdr-btn span:not(.cart-badge) { display: none; }
+  .cart-hdr-btn { padding: 9px 12px; }
+}
+
+/* ═══════════════════════════════════════════════
+   CART DRAWER
+═══════════════════════════════════════════════ */
+.cart-overlay {
+  position: fixed; inset: 0; z-index: 2500;
+  background: rgba(0,0,0,0); pointer-events: none;
+  transition: background 0.3s;
+}
+.cart-overlay.open { background: rgba(0,0,0,0.45); pointer-events: all; backdrop-filter: blur(4px); }
+.cart-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0;
+  width: 420px; max-width: 100vw;
+  background: var(--white); z-index: 2501;
+  display: flex; flex-direction: column;
+  box-shadow: var(--shadow-lg);
+  transform: translateX(100%);
+  transition: transform 0.38s cubic-bezier(.22,1,.36,1);
+}
+.cart-overlay.open .cart-drawer { transform: translateX(0); }
+.cart-drawer-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 20px; border-bottom: 1.5px solid var(--border); flex-shrink: 0;
+}
+.cart-drawer-title {
+  font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 900;
+  display: flex; align-items: center; gap: 8px;
+}
+.cart-close-btn {
+  width: 32px; height: 32px; background: var(--bg2); border: none;
+  border-radius: 8px; cursor: pointer; font-size: 0.95rem; color: var(--muted);
+  display: flex; align-items: center; justify-content: center; transition: all 0.18s;
+}
+.cart-close-btn:hover { background: var(--border); color: var(--text); }
+.cart-body { flex: 1; overflow-y: auto; padding: 16px 20px; }
+.cart-body::-webkit-scrollbar { width: 3px; }
+.cart-body::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+.cart-empty {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; padding: 60px 20px; text-align: center; height: 100%; gap: 12px;
+}
+.cart-empty-icon {
+  width: 68px; height: 68px; background: var(--bg2); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: 1.8rem;
+}
+.cart-empty h3 { font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 900; }
+.cart-empty p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; max-width: 220px; }
+.cart-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 14px 0; border-bottom: 1px solid var(--border);
+}
+.cart-item:last-child { border-bottom: none; }
+.cart-item-img {
+  width: 68px; height: 68px; background: var(--bg); border-radius: 10px;
+  overflow: hidden; flex-shrink: 0; border: 1.5px solid var(--border);
+}
+.cart-item-img img { width: 100%; height: 100%; object-fit: contain; padding: 5px; }
+.cart-item-info { flex: 1; min-width: 0; }
+.cart-item-cat { font-size: 0.63rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); margin-bottom: 3px; }
+.cart-item-name { font-size: 0.85rem; font-weight: 700; color: var(--text); margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cart-item-price { font-family: 'Fraunces', serif; font-size: 0.95rem; font-weight: 900; color: var(--text); }
+.cart-item-subtotal { font-size: 0.7rem; color: var(--muted); margin-top: 1px; }
+.cart-item-controls { display: flex; align-items: center; gap: 7px; margin-top: 7px; }
+.qty-btn {
+  width: 26px; height: 26px; border-radius: 7px; border: 1.5px solid var(--border2);
+  background: var(--white); cursor: pointer; font-size: 0.95rem; color: var(--text2);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.18s; font-weight: 700; line-height: 1;
+}
+.qty-btn:hover { border-color: var(--accent); color: var(--accent); }
+.qty-display { font-size: 0.85rem; font-weight: 700; color: var(--text); min-width: 20px; text-align: center; }
+.cart-remove-btn {
+  margin-left: auto; background: none; border: none; cursor: pointer;
+  font-size: 0.72rem; color: var(--muted); padding: 3px 7px; border-radius: 6px;
+  transition: all 0.18s; display: flex; align-items: center; gap: 4px;
+}
+.cart-remove-btn:hover { color: var(--red); background: var(--red-light); }
+.cart-footer {
+  border-top: 1.5px solid var(--border); padding: 16px 20px;
+  flex-shrink: 0; background: var(--white); max-height: 70vh; overflow-y: auto;
+}
+.cart-footer::-webkit-scrollbar { width: 3px; }
+.cart-footer::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+.cart-summary-row {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 7px; font-size: 0.83rem; color: var(--text2);
+}
+.cart-summary-row.total-row {
+  font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 900;
+  color: var(--text); margin-top: 10px; padding-top: 10px;
+  border-top: 1px solid var(--border); margin-bottom: 12px;
+}
+.cart-checkout-btn {
+  width: 100%; padding: 13px; border-radius: var(--radius); border: none;
+  background: var(--accent); color: #fff; font-weight: 700; font-size: 0.88rem;
+  cursor: pointer; transition: all 0.22s;
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+}
+.cart-checkout-btn:hover { background: var(--accent2); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.cart-continue-btn {
+  width: 100%; display: flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 10px; border-radius: var(--radius); background: var(--bg); color: var(--text2);
+  font-weight: 600; font-size: 0.82rem; cursor: pointer;
+  border: 1.5px solid var(--border); transition: all 0.2s; margin-top: 7px;
+}
+.cart-continue-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Cart payment */
+.cart-pay-divider {
+  display: flex; align-items: center; gap: 10px; margin: 12px 0 10px;
+}
+.cart-pay-divider span { font-size: 0.67rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); white-space: nowrap; }
+.cart-pay-divider::before, .cart-pay-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.cart-mobile-pays { display: flex; gap: 8px; margin-bottom: 10px; }
+.cart-pay-btn {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 10px 7px; border-radius: 10px; font-weight: 700; font-size: 0.77rem;
+  cursor: pointer; border: none; transition: all 0.2s;
+}
+.cart-pay-btn.zaad { background: #e8faf0; color: #00a846; border: 1.5px solid rgba(0,168,70,0.3); }
+.cart-pay-btn.zaad:hover { background: #d0f5e0; }
+.cart-pay-btn.edahab { background: var(--orange-light); color: var(--orange); border: 1.5px solid rgba(224,123,57,0.3); }
+.cart-pay-btn.edahab:hover { background: #fde3cc; }
+.cart-qr-panel { background: var(--bg); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 12px; margin-bottom: 10px; }
+.cart-qr-title { font-size: 0.67rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 10px; }
+.cart-qr-row { display: flex; gap: 0; align-items: flex-start; }
+.cart-qr-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 6px; }
+.cart-qr-item:first-child { border-right: 1px solid var(--border); }
+.cart-qr-canvas-wrap { width: 88px; height: 88px; background: #fff; border-radius: 7px; display: flex; align-items: center; justify-content: center; padding: 4px; box-shadow: var(--shadow); }
+.cart-qr-canvas-wrap canvas { width: 80px !important; height: 80px !important; }
+.cart-qr-method-badge { display: flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 20px; font-size: 0.66rem; font-weight: 700; }
+.cart-qr-method-badge.zaad { background: rgba(0,200,83,0.1); border: 1px solid rgba(0,200,83,0.3); color: #00a846; }
+.cart-qr-method-badge.edahab { background: rgba(224,123,57,0.1); border: 1px solid rgba(224,123,57,0.3); color: var(--orange); }
+.cart-qr-ussd-mono { font-family: monospace; font-size: 0.57rem; color: var(--muted); text-align: center; line-height: 1.4; }
+.cart-qr-hint { font-size: 0.68rem; color: var(--muted); margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--border); display: flex; align-items: flex-start; gap: 4px; line-height: 1.5; }
+.cart-pay-section-toggle {
+  display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+  padding: 9px 12px; border-radius: 10px; border: 1.5px solid var(--border2);
+  background: var(--white); margin-bottom: 7px; font-size: 0.78rem; font-weight: 700;
+  color: var(--text2); transition: all 0.2s; user-select: none;
+}
+.cart-pay-section-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.cart-pay-section-toggle .toggle-icon { transition: transform 0.25s; font-size: 0.7rem; color: var(--muted); }
+.cart-pay-section-toggle.open .toggle-icon { transform: rotate(180deg); }
+.cart-pay-expanded { overflow: hidden; max-height: 0; transition: max-height 0.35s cubic-bezier(.4,0,.2,1); }
+.cart-pay-expanded.open { max-height: 420px; }
+.cart-confirm-form { background: var(--bg); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 12px; margin-bottom: 9px; }
+.cart-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 7px; }
+.cart-form-group { display: flex; flex-direction: column; gap: 4px; }
+.cart-form-group.full { grid-column: 1/-1; }
+.cart-form-label { font-size: 0.63rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); }
+.cart-form-input, .cart-form-select {
+  background: var(--white); border: 1.5px solid var(--border2); color: var(--text);
+  padding: 7px 9px; border-radius: 8px; font-size: 0.8rem; outline: none;
+  transition: border-color 0.2s; -webkit-appearance: none; width: 100%;
+}
+.cart-form-input:focus, .cart-form-select:focus { border-color: var(--accent); }
+.cart-confirm-submit {
+  width: 100%; padding: 10px; border-radius: 9px; border: none;
+  background: var(--accent); color: #fff; font-weight: 700; font-size: 0.83rem;
+  cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.cart-confirm-submit:hover { background: var(--accent2); }
+
+/* QR/Mobile pay visibility */
+@media (min-width: 769px) {
+  .cart-mobile-pays { display: none !important; }
+  .cart-qr-panel { display: block !important; }
+}
+@media (max-width: 768px) {
+  .cart-mobile-pays { display: flex !important; }
+  .cart-qr-panel { display: none !important; }
+  .cart-drawer { width: 100vw; }
+  .cart-form-row { grid-template-columns: 1fr; }
+}
+
+/* ═══════════════════════════════════════════════
+   NAV BAR
+═══════════════════════════════════════════════ */
+.nav-bar { background: var(--white); border-bottom: 1px solid var(--border); }
+.nav-inner {
+  max-width: 1440px; margin: 0 auto; padding: 0 var(--page-px);
+  display: flex; align-items: center; overflow-x: auto; scrollbar-width: none;
+}
+.nav-inner::-webkit-scrollbar { display: none; }
+.nav-link {
+  display: flex; align-items: center; gap: 5px; padding: 11px 16px;
+  font-size: 0.8rem; font-weight: 600; color: var(--text2); cursor: pointer;
+  white-space: nowrap; border-bottom: 2.5px solid transparent;
+  transition: all 0.2s;
+}
+.nav-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.nav-link.active { color: var(--accent); border-bottom-color: var(--accent); }
+.nav-badge { background: var(--red); color: #fff; font-size: 0.58rem; font-weight: 800; padding: 1px 5px; border-radius: 4px; letter-spacing: 0.5px; text-transform: uppercase; }
+@media (max-width: 768px) { .nav-bar { display: none; } }
+
+/* ═══════════════════════════════════════════════
+   DELIVERY BAR
+═══════════════════════════════════════════════ */
+.delivery-bar { background: var(--accent-xlight); border-bottom: 1px solid var(--accent-light); padding: 9px var(--page-px); }
+.delivery-bar-inner { max-width: 1440px; margin: 0 auto; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.delivery-item { display: flex; align-items: center; gap: 7px; font-size: 0.78rem; color: var(--accent); font-weight: 600; }
+@media (max-width: 600px) {
+  .delivery-bar-inner { gap: 10px; }
+  .delivery-item { font-size: 0.72rem; }
+  .delivery-item:nth-child(3) { display: none; }
+}
+@media (max-width: 380px) {
+  .delivery-item:nth-child(2) { display: none; }
+}
+
+/* ═══════════════════════════════════════════════
+   HERO CAROUSEL
+═══════════════════════════════════════════════ */
+.hero-carousel { position: relative; overflow: hidden; width: 100%; }
+.hero-slides { display: flex; transition: transform 0.6s cubic-bezier(.4,0,.2,1); }
+.hero-slide {
+  min-width: 100%; position: relative; overflow: hidden;
+  height: clamp(220px, 42vw, 420px);
+  display: flex; align-items: center;
+}
+.hero-slide-1 { background: linear-gradient(135deg,#0a0a0a 0%,#1a1a1a 60%,#2d2d2d 100%); }
+.hero-slide-2 { background: linear-gradient(135deg,#1a3a5c 0%,#2471a3 60%,#3498db 100%); }
+.hero-slide-3 { background: linear-gradient(135deg,#4a1a2c 0%,#8e2038 60%,#c0392b 100%); }
+.hero-bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0; transition: opacity 0.4s; }
+.hero-bg-img.loaded { opacity: 1; }
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg,rgba(0,0,0,0.62) 0%,rgba(0,0,0,0.28) 60%,rgba(0,0,0,0.1) 100%); z-index: 1; }
+.hero-content { position: relative; z-index: 2; max-width: 1440px; margin: 0 auto; padding: 0 var(--page-px); width: 100%; }
+.hero-content h2 {
+  font-family: 'Fraunces', serif; font-weight: 900; color: #fff; line-height: 1.15;
+  margin-bottom: 8px; letter-spacing: -0.5px; text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+  font-size: clamp(1.3rem, 4vw, 2.6rem);
+}
+.hero-content p {
+  color: rgba(255,255,255,0.82); margin-bottom: 18px; max-width: 400px; line-height: 1.6;
+  font-size: clamp(0.78rem, 1.8vw, 1rem);
+}
+.hero-slide-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(255,255,255,0.15); backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.25); border-radius: 20px;
+  padding: 4px 12px; font-size: clamp(0.62rem, 1.4vw, 0.72rem);
+  font-weight: 700; color: #fff; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px;
+}
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: #fff; color: var(--accent); padding: 10px 22px; border-radius: 30px;
+  font-weight: 800; font-size: clamp(0.78rem, 1.6vw, 0.88rem);
+  cursor: pointer; border: none; transition: all 0.2s;
+}
+.hero-cta:hover { background: var(--bg); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.hero-cta-outline {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: transparent; color: #fff; padding: 10px 22px; border-radius: 30px;
+  font-weight: 700; font-size: clamp(0.78rem, 1.6vw, 0.88rem);
+  cursor: pointer; border: 2px solid rgba(255,255,255,0.6); transition: all 0.2s; margin-left: 8px;
+}
+.hero-cta-outline:hover { background: rgba(255,255,255,0.15); border-color: #fff; }
+@media (max-width: 480px) {
+  .hero-cta-outline { display: none; }
+  .hero-content p { max-width: 100%; }
+}
+.hero-dots { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 7px; z-index: 10; }
+.hero-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.4); border: none; cursor: pointer; transition: all 0.3s; padding: 0; }
+.hero-dot.active { background: #fff; width: 22px; border-radius: 4px; }
+.hero-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 10;
+  background: rgba(255,255,255,0.2); border: 1.5px solid rgba(255,255,255,0.3);
+  color: #fff; width: 38px; height: 38px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.2s; backdrop-filter: blur(8px); font-size: 1rem;
+}
+.hero-arrow:hover { background: rgba(255,255,255,0.35); }
+.hero-arrow.prev { left: 14px; }
+.hero-arrow.next { right: 14px; }
+@media (max-width: 480px) {
+  .hero-arrow { width: 30px; height: 30px; font-size: 0.85rem; }
+  .hero-arrow.prev { left: 8px; }
+  .hero-arrow.next { right: 8px; }
+}
+
+/* ═══════════════════════════════════════════════
+   CATEGORY STRIP
+═══════════════════════════════════════════════ */
+.cat-strip { max-width: 1440px; margin: 0 auto; padding: 28px var(--page-px) 0; }
+.section-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
+.section-title h2 { font-family: 'Fraunces', serif; font-size: clamp(1.2rem, 3vw, 1.5rem); font-weight: 900; letter-spacing: -0.5px; }
+.section-title h2 em { font-style: italic; color: var(--accent); }
+.view-all-link { display: flex; align-items: center; gap: 5px; font-size: 0.78rem; font-weight: 700; color: var(--accent); cursor: pointer; transition: gap 0.2s; white-space: nowrap; }
+.view-all-link:hover { gap: 9px; }
+
+.cats-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+@media (max-width: 900px) { .cats-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 480px) { .cats-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; } }
+
+.cat-chip {
+  background: var(--white); border: 1.5px solid var(--border); border-radius: var(--radius);
+  padding: clamp(10px, 2.5vw, 18px) clamp(6px, 2vw, 12px);
+  text-align: center; cursor: pointer; transition: all 0.22s;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  min-height: clamp(72px, 12vw, 90px); justify-content: center;
+}
+.cat-chip:hover { border-color: var(--accent); background: var(--accent-xlight); transform: translateY(-2px); box-shadow: var(--shadow); }
+.cat-chip.active { border-color: var(--accent); background: var(--accent-xlight); }
+.cat-chip-icon { font-size: clamp(1.3rem, 3vw, 1.8rem); }
+.cat-chip-label { font-size: clamp(0.6rem, 1.4vw, 0.72rem); font-weight: 700; color: var(--text2); text-transform: uppercase; letter-spacing: 0.4px; }
+
+/* ═══════════════════════════════════════════════
+   DISCOUNT STRIP
+═══════════════════════════════════════════════ */
+.discount-strip-wrap { max-width: 1440px; margin: 24px auto 0; padding: 0 var(--page-px); }
+.discount-strip {
+  background: linear-gradient(90deg, #c0392b, #e74c3c);
+  border-radius: var(--radius-lg); padding: 16px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  overflow: hidden; position: relative; flex-wrap: wrap;
+}
+.discount-strip::before {
+  content: 'SALE'; position: absolute; right: -10px; top: 50%; transform: translateY(-50%);
+  font-family: 'Fraunces', serif; font-size: clamp(4rem, 10vw, 7rem);
+  font-weight: 900; color: rgba(255,255,255,0.05); line-height: 1; pointer-events: none;
+}
+.sale-left { display: flex; align-items: center; gap: 14px; }
+.sale-pct { font-family: 'Fraunces', serif; font-size: clamp(1.5rem, 4vw, 2.4rem); font-weight: 900; color: #fff; line-height: 1; }
+.sale-text h3 { font-size: clamp(0.85rem, 2vw, 1rem); font-weight: 700; color: #fff; margin-bottom: 2px; }
+.sale-text p { font-size: clamp(0.72rem, 1.6vw, 0.8rem); color: rgba(255,255,255,0.75); }
+.btn-sale {
+  background: #fff; color: #c0392b; padding: 9px 20px; border-radius: 30px;
+  font-weight: 800; font-size: 0.83rem; cursor: pointer; border: none;
+  transition: all 0.2s; white-space: nowrap; flex-shrink: 0;
+}
+.btn-sale:hover { background: #ffe5e5; transform: scale(1.03); }
+
+/* ═══════════════════════════════════════════════
+   MAIN LAYOUT (sidebar + products)
+═══════════════════════════════════════════════ */
+.main-layout {
+  max-width: 1440px; margin: 24px auto 0; padding: 0 var(--page-px) 60px;
+  display: grid; grid-template-columns: 230px 1fr; gap: 24px; align-items: start;
+}
+@media (max-width: 1024px) {
+  .main-layout { grid-template-columns: 1fr; }
+  .sidebar { position: static !important; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+}
+@media (max-width: 640px) {
+  .sidebar { grid-template-columns: 1fr; }
+}
+
+/* ═══════════════════════════════════════════════
+   SIDEBAR
+═══════════════════════════════════════════════ */
+.sidebar { position: sticky; top: calc(var(--header-h) + 56px); }
+.sidebar-card { background: var(--white); border: 1.5px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 14px; }
+.sidebar-heading { padding: 12px 16px; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); border-bottom: 1px solid var(--border); }
+.sidebar-section { padding: 12px 16px; }
+.sidebar-cat {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 0; cursor: pointer; font-size: 0.83rem; font-weight: 500;
+  color: var(--text2); transition: color 0.2s;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+.sidebar-cat:last-child { border-bottom: none; }
+.sidebar-cat:hover, .sidebar-cat.active { color: var(--accent); }
+.sidebar-cat.active { font-weight: 700; }
+.sidebar-cat-count { font-size: 0.7rem; color: var(--muted); background: var(--bg2); padding: 2px 6px; border-radius: 10px; }
+.sidebar-delivery-badge { display: flex; align-items: center; gap: 7px; background: var(--accent-xlight); border: 1px solid var(--accent-light); border-radius: 8px; padding: 9px 11px; margin-bottom: 7px; font-size: 0.78rem; font-weight: 600; color: var(--accent); }
+
+/* ═══════════════════════════════════════════════
+   PRODUCT TOOLBAR
+═══════════════════════════════════════════════ */
+.product-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+.toolbar-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.toolbar-tab { padding: 7px 14px; border-radius: 20px; border: 1.5px solid var(--border2); background: var(--white); font-size: 0.78rem; font-weight: 600; color: var(--text2); cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+.toolbar-tab:hover { border-color: var(--accent); color: var(--accent); }
+.toolbar-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.toolbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sort-select { background: var(--white); border: 1.5px solid var(--border2); border-radius: 10px; padding: 7px 11px; font-size: 0.8rem; color: var(--text); outline: none; cursor: pointer; -webkit-appearance: none; }
+.price-filter-inline { display: flex; align-items: center; gap: 5px; }
+.price-input-sm { width: 66px; background: var(--white); border: 1.5px solid var(--border2); border-radius: 8px; padding: 6px 8px; font-size: 0.78rem; outline: none; color: var(--text); }
+.price-input-sm:focus { border-color: var(--accent); }
+.price-apply-btn { padding: 7px 11px; border-radius: 8px; border: none; background: var(--accent); color: #fff; font-size: 0.76rem; font-weight: 700; cursor: pointer; transition: background 0.2s; }
+.price-apply-btn:hover { background: var(--accent2); }
+.results-count { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+@media (max-width: 640px) {
+  .price-filter-inline { display: none; }
+  .toolbar-right { gap: 6px; }
+}
+@media (max-width: 480px) {
+  .toolbar-tabs { gap: 4px; }
+  .toolbar-tab { padding: 6px 10px; font-size: 0.74rem; }
+}
+
+/* ═══════════════════════════════════════════════
+   PRODUCT GRID
+═══════════════════════════════════════════════ */
+.pg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 1280px) { .pg { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 1024px) { .pg { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 820px)  { .pg { grid-template-columns: repeat(2, 1fr); } }
+
+/* Mobile horizontal scroll */
+.mobile-product-scroll {
+  display: none; overflow-x: auto; gap: 12px; padding: 4px 0 14px;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.mobile-product-scroll::-webkit-scrollbar { display: none; }
+@media (max-width: 640px) {
+  .pg { display: none; }
+  .mobile-product-scroll { display: flex; }
+  .mobile-product-scroll .pcard { min-width: 185px; max-width: 185px; flex-shrink: 0; }
+  .mobile-product-scroll .pcard-img { height: 140px; }
+}
+@media (max-width: 380px) {
+  .mobile-product-scroll .pcard { min-width: 165px; max-width: 165px; }
+}
+
+/* ═══════════════════════════════════════════════
+   PRODUCT CARD
+═══════════════════════════════════════════════ */
+.pcard {
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg); overflow: hidden; cursor: pointer;
+  transition: all 0.28s; position: relative;
+}
+.pcard:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); border-color: var(--border2); }
+.pcard-img {
+  height: clamp(150px, 20vw, 200px); background: #f8f8f5;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.pcard-img img { width: 100%; height: 100%; object-fit: contain; padding: 14px; transition: transform 0.4s; }
+.pcard:hover .pcard-img img { transform: scale(1.05); }
+.pcard-badges { position: absolute; top: 9px; left: 9px; display: flex; flex-direction: column; gap: 4px; }
+.badge-pill { font-size: 0.62rem; font-weight: 800; padding: 3px 8px; border-radius: 20px; letter-spacing: 0.3px; text-transform: uppercase; display: inline-block; }
+.badge-sale { background: var(--red); color: #fff; }
+.badge-best { background: var(--gold); color: #fff; }
+.badge-new { background: var(--blue); color: #fff; }
+.fav-btn {
+  position: absolute; top: 9px; right: 9px; width: 30px; height: 30px;
+  background: rgba(255,255,255,0.9); border: 1px solid var(--border); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem; cursor: pointer; transition: all 0.2s; z-index: 2;
+}
+.fav-btn:hover, .fav-btn.active { background: var(--red-light); border-color: var(--red); }
+.pcard-body { padding: 12px 14px 14px; }
+.pcard-cat-tag { font-size: 0.65rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 4px; }
+.pcard-name { font-size: 0.87rem; font-weight: 700; color: var(--text); margin-bottom: 4px; line-height: 1.3; }
+.pcard-tagline { font-size: 0.73rem; color: var(--muted); line-height: 1.5; margin-bottom: 9px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pcard-stars { display: flex; align-items: center; gap: 5px; margin-bottom: 9px; }
+.stars { display: flex; gap: 1px; }
+.star { color: #f39c12; font-size: 0.85rem; }
+.star.empty { color: #ddd; }
+.review-count { font-size: 0.7rem; color: var(--muted); }
+.pcard-pricing { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 9px; flex-wrap: wrap; }
+.pcard-price { font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 900; color: var(--text); }
+.pcard-price-old { font-size: 0.75rem; color: var(--muted); text-decoration: line-through; margin-left: 3px; }
+.pcard-save { font-size: 0.65rem; font-weight: 700; color: var(--red); background: var(--red-light); padding: 2px 6px; border-radius: 10px; }
+.pcard-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.order-btn {
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  background: var(--accent); color: #fff; border: none; border-radius: 20px;
+  padding: 7px 8px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+  transition: all 0.2s; white-space: nowrap;
+}
+.order-btn:hover { background: var(--accent2); }
+.atc-btn {
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  background: var(--white); color: var(--accent); border: 1.5px solid var(--accent);
+  border-radius: 20px; padding: 7px 8px; font-size: 0.72rem; font-weight: 700;
+  cursor: pointer; transition: all 0.2s; white-space: nowrap;
+}
+.atc-btn:hover { background: var(--accent); color: #fff; }
+.atc-btn.added { background: var(--green-light); color: var(--green); border-color: var(--green); }
+.delivery-note { font-size: 0.68rem; color: var(--accent); background: var(--accent-xlight); padding: 5px 9px; text-align: center; margin-top: 8px; border-radius: 6px; font-weight: 600; }
+
+/* ═══════════════════════════════════════════════
+   PAGINATION
+═══════════════════════════════════════════════ */
+.bs-pagination { display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 22px; flex-wrap: wrap; }
+.bs-page-btn { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--border2); background: var(--white); font-size: 0.8rem; font-weight: 700; color: var(--text2); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+.bs-page-btn:hover { border-color: var(--accent); color: var(--accent); }
+.bs-page-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ═══════════════════════════════════════════════
+   REVIEWS SECTION
+═══════════════════════════════════════════════ */
+.reviews-section { background: var(--white); border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: clamp(16px, 3vw, 28px); }
+.reviews-overview { display: flex; align-items: center; gap: 24px; margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.reviews-score { text-align: center; flex-shrink: 0; }
+.reviews-score .big-num { font-family: 'Fraunces', serif; font-size: 3rem; font-weight: 900; color: var(--text); line-height: 1; }
+.reviews-score .stars { justify-content: center; gap: 2px; margin: 4px 0; }
+.reviews-score .stars .star { font-size: 1rem; }
+.reviews-score .total { font-size: 0.75rem; color: var(--muted); }
+.reviews-bars { flex: 1; min-width: 180px; }
+.reviews-bar-row { display: flex; align-items: center; gap: 9px; margin-bottom: 6px; }
+.reviews-bar-label { font-size: 0.75rem; color: var(--text2); width: 34px; text-align: right; flex-shrink: 0; }
+.reviews-bar-track { flex: 1; height: 7px; background: var(--bg2); border-radius: 4px; }
+.reviews-bar-fill { height: 100%; background: var(--gold); border-radius: 4px; }
+.reviews-bar-pct { font-size: 0.7rem; color: var(--muted); width: 28px; }
+.review-card { background: var(--bg); border-radius: var(--radius); padding: 14px; margin-bottom: 10px; }
+.review-card:last-child { margin-bottom: 0; }
+.review-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px; flex-wrap: wrap; gap: 6px; }
+.reviewer { display: flex; align-items: center; gap: 9px; }
+.reviewer-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; flex-shrink: 0; }
+.reviewer-name { font-weight: 700; font-size: 0.83rem; color: var(--text); }
+.review-date { font-size: 0.7rem; color: var(--muted); }
+.review-body { font-size: 0.82rem; color: var(--text2); line-height: 1.6; }
+.review-verified { display: inline-flex; align-items: center; gap: 4px; font-size: 0.68rem; color: var(--accent); font-weight: 600; margin-top: 5px; }
+
+/* ═══════════════════════════════════════════════
+   PRODUCT DETAIL PAGE
+═══════════════════════════════════════════════ */
+.det-page { display: none; max-width: 1440px; margin: 0 auto; padding: 24px var(--page-px) 60px; }
+.back-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--white); border: 1.5px solid var(--border); color: var(--text2); padding: 8px 16px; border-radius: 20px; cursor: pointer; font-size: 0.8rem; font-weight: 600; transition: all 0.2s; margin-bottom: 20px; }
+.back-btn:hover { border-color: var(--accent); color: var(--accent); }
+.det-layout {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 36px;
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg); padding: clamp(18px, 4vw, 36px);
+}
+@media (max-width: 768px) {
+  .det-layout { grid-template-columns: 1fr; gap: 18px; }
+}
+.det-img-wrap { background: var(--bg); border-radius: var(--radius-lg); overflow: hidden; display: flex; align-items: center; justify-content: center; min-height: clamp(220px, 35vw, 380px); }
+.det-img-wrap img { width: 100%; height: 100%; object-fit: contain; padding: clamp(16px, 4vw, 32px); }
+.det-cat-tag { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 9px; }
+.det-title { font-family: 'Fraunces', serif; font-size: clamp(1.3rem, 3.5vw, 1.9rem); font-weight: 900; letter-spacing: -0.5px; margin-bottom: 7px; line-height: 1.15; }
+.det-tagline { color: var(--muted); font-size: 0.88rem; margin-bottom: 14px; font-style: italic; }
+.det-stars-row { display: flex; align-items: center; gap: 9px; margin-bottom: 16px; flex-wrap: wrap; }
+.det-price-box { background: var(--bg); border-radius: var(--radius); padding: 16px; margin-bottom: 18px; }
+.det-price { font-family: 'Fraunces', serif; font-size: clamp(1.5rem, 3.5vw, 2rem); font-weight: 900; color: var(--text); margin-bottom: 3px; }
+.det-price-note { font-size: 0.75rem; color: var(--muted); }
+.det-delivery-box { background: var(--accent-xlight); border: 1px solid var(--accent-light); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 18px; display: flex; align-items: center; gap: 9px; font-size: 0.83rem; color: var(--accent); font-weight: 600; }
+.det-specs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+.det-spec-tag { background: var(--bg); border: 1.5px solid var(--border); border-radius: 8px; padding: 5px 10px; font-size: 0.76rem; color: var(--text2); }
+.det-spec-tag strong { color: var(--text); font-weight: 700; }
+.det-desc { font-size: 0.86rem; color: var(--text2); line-height: 1.8; margin-bottom: 20px; }
+.det-atc-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; padding: 12px; border-radius: var(--radius);
+  background: var(--white); color: var(--accent); border: 2px solid var(--accent);
+  font-weight: 700; font-size: 0.88rem; cursor: pointer; transition: all 0.2s; margin-bottom: 9px;
+}
+.det-atc-btn:hover { background: var(--accent); color: #fff; }
+.det-atc-btn.added { background: var(--green-light); color: var(--green); border-color: var(--green); }
+.det-wa-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; padding: 13px; border-radius: var(--radius);
+  background: #25d366; color: #fff; font-weight: 700; font-size: 0.88rem;
+  transition: all 0.2s; border: none; cursor: pointer; margin-bottom: 9px;
+}
+.det-wa-btn:hover { background: #1db954; transform: translateY(-1px); }
+.det-mobile-pays { display: flex; gap: 7px; margin-bottom: 14px; }
+.det-pay-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 11px; border-radius: var(--radius); font-weight: 700; font-size: 0.82rem; cursor: pointer; border: none; transition: all 0.2s; }
+.det-pay-btn.zaad { background: #e8faf0; color: #00a846; border: 1.5px solid rgba(0,168,70,0.3); }
+.det-pay-btn.zaad:hover { background: #d0f5e0; }
+.det-pay-btn.edahab { background: var(--orange-light); color: var(--orange); border: 1.5px solid rgba(224,123,57,0.3); }
+.det-pay-btn.edahab:hover { background: #fde3cc; }
+.trust-badges { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
+.trust-badge { display: flex; align-items: center; gap: 5px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 0.73rem; color: var(--text2); }
+
+/* QR / Confirm on detail page */
+.qr-panel { background: var(--bg); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; }
+.qr-panel-label { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 12px; }
+.qr-row { display: flex; gap: 0; align-items: flex-start; }
+.qr-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 10px; }
+.qr-item:first-child { border-right: 1px solid var(--border); }
+.qr-canvas-wrap { width: 110px; height: 110px; background: #fff; border-radius: 9px; display: flex; align-items: center; justify-content: center; padding: 5px; box-shadow: var(--shadow); }
+.qr-canvas-wrap canvas { width: 100px !important; height: 100px !important; }
+.qr-method-badge { display: flex; align-items: center; gap: 4px; padding: 4px 11px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; }
+.qr-method-badge.zaad { background: rgba(0,200,83,0.1); border: 1px solid rgba(0,200,83,0.3); color: #00a846; }
+.qr-method-badge.edahab { background: rgba(224,123,57,0.1); border: 1px solid rgba(224,123,57,0.3); color: var(--orange); }
+.qr-ussd-mono { font-family: monospace; font-size: 0.6rem; color: var(--muted); text-align: center; }
+.qr-hint { font-size: 0.73rem; color: var(--muted); margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 5px; line-height: 1.5; }
+.det-confirm-form { background: var(--bg); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; }
+.dcf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 10px; }
+@media (max-width: 480px) { .dcf-grid { grid-template-columns: 1fr; } }
+.dcf-group { display: flex; flex-direction: column; gap: 4px; }
+.dcf-group.full { grid-column: 1/-1; }
+.dcf-label { font-size: 0.67rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); }
+.dcf-input, .dcf-select { background: var(--white); border: 1.5px solid var(--border2); color: var(--text); padding: 9px 11px; border-radius: 9px; font-size: 0.83rem; outline: none; transition: border-color 0.2s; -webkit-appearance: none; width: 100%; }
+.dcf-input:focus, .dcf-select:focus { border-color: var(--accent); }
+.dcf-submit { width: 100%; padding: 11px; border-radius: 10px; border: none; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.86rem; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 7px; }
+.dcf-submit:hover { background: var(--accent2); }
+
+/* QR/Mobile pay visibility on detail page */
+@media (min-width: 768px) {
+  .qr-panel.det-pay-section { display: block !important; }
+  .det-confirm-form { display: block !important; }
+  .det-mobile-pays { display: none !important; }
+}
+@media (max-width: 767px) {
+  .qr-panel.det-pay-section { display: none !important; }
+  .det-confirm-form { display: none !important; }
+  .det-mobile-pays { display: flex !important; }
+}
+
+/* Detail tabs */
+.det-tabs { display: flex; gap: 0; border-bottom: 2px solid var(--border); margin-bottom: 20px; margin-top: 28px; overflow-x: auto; scrollbar-width: none; }
+.det-tabs::-webkit-scrollbar { display: none; }
+.det-tab { padding: 10px 20px; font-size: 0.83rem; font-weight: 600; color: var(--muted); cursor: pointer; border-bottom: 2.5px solid transparent; margin-bottom: -2px; transition: all 0.2s; white-space: nowrap; }
+.det-tab:hover { color: var(--accent); }
+.det-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.det-tab-content { display: none; }
+.det-tab-content.active { display: block; }
+
+/* ═══════════════════════════════════════════════
+   PRODUCTS LIST PAGE
+═══════════════════════════════════════════════ */
+#productsPage { display: none; max-width: 1440px; margin: 0 auto; padding: 24px var(--page-px) 60px; }
+#searchPage { display: none; max-width: 1440px; margin: 0 auto; padding: 24px var(--page-px) 60px; }
+#favsPage { display: none; max-width: 1440px; margin: 0 auto; padding: 24px var(--page-px) 60px; }
+
+/* ═══════════════════════════════════════════════
+   PAYMENT MODAL
+═══════════════════════════════════════════════ */
+.pay-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(0,0,0,0.5); backdrop-filter: blur(8px);
+  display: flex; align-items: flex-end; justify-content: center;
+  padding: 0; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+.pay-overlay.open { opacity: 1; pointer-events: all; }
+.pay-sheet {
+  background: var(--white); border-radius: 24px 24px 0 0;
+  width: 100%; max-width: 540px; padding: 22px 22px clamp(24px, 6vw, 40px);
+  transform: translateY(40px); transition: transform 0.35s cubic-bezier(.22,1,.36,1);
+  max-height: 90vh; overflow-y: auto;
+}
+.pay-overlay.open .pay-sheet { transform: translateY(0); }
+.sheet-handle { width: 38px; height: 4px; background: var(--border2); border-radius: 2px; margin: 0 auto 18px; }
+.sheet-product-row { display: flex; align-items: center; gap: 12px; background: var(--bg); border-radius: var(--radius); padding: 11px; margin-bottom: 16px; }
+.sheet-img { width: 48px; height: 48px; background: #fff; border-radius: 8px; overflow: hidden; flex-shrink: 0; }
+.sheet-img img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
+.sheet-step-label { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 9px; }
+.ussd-btn { display: flex; align-items: center; gap: 11px; padding: 12px 14px; border-radius: var(--radius); border: none; cursor: pointer; text-align: left; transition: all 0.2s; margin-bottom: 9px; width: 100%; }
+.ussd-btn.zaad { background: #e8faf0; border: 1.5px solid rgba(0,168,70,0.3); }
+.ussd-btn.edahab { background: var(--orange-light); border: 1.5px solid rgba(224,123,57,0.3); }
+.ussd-icon { width: 38px; height: 38px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+.ussd-btn.zaad .ussd-icon { background: rgba(0,168,70,0.15); }
+.ussd-btn.edahab .ussd-icon { background: rgba(224,123,57,0.15); }
+.ussd-info strong { display: block; font-size: 0.83rem; font-weight: 700; margin-bottom: 2px; }
+.ussd-btn.zaad .ussd-info strong { color: #00a846; }
+.ussd-btn.edahab .ussd-info strong { color: var(--orange); }
+.ussd-code { font-size: 0.7rem; color: var(--muted); font-family: monospace; }
+.ussd-arrow { margin-left: auto; color: var(--muted); }
+.sheet-instruction { background: var(--bg); border-radius: var(--radius); padding: 11px 13px; margin-bottom: 12px; font-size: 0.78rem; color: var(--text2); line-height: 1.6; }
+.sheet-instruction strong { color: var(--text); display: block; margin-bottom: 2px; }
+.sheet-confirm-step { display: none; }
+.form-group { margin-bottom: 11px; }
+.form-label { display: block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 5px; }
+.form-input, .form-select { width: 100%; background: var(--bg); border: 1.5px solid var(--border2); color: var(--text); padding: 10px 13px; border-radius: 10px; font-size: 0.86rem; outline: none; transition: border-color 0.2s; -webkit-appearance: none; }
+.form-input:focus, .form-select:focus { border-color: var(--accent); }
+.submit-btn { width: 100%; padding: 12px; border-radius: var(--radius); border: none; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.88rem; cursor: pointer; transition: all 0.22s; }
+.submit-btn:hover { background: var(--accent2); }
+.back-link { display: block; text-align: center; margin-top: 9px; color: var(--muted); font-size: 0.76rem; cursor: pointer; text-decoration: underline; }
+
+/* ═══════════════════════════════════════════════
+   WA CONFIRM OVERLAY
+═══════════════════════════════════════════════ */
+.wa-overlay {
+  position: fixed; inset: 0; z-index: 3000;
+  background: rgba(0,0,0,0.55); backdrop-filter: blur(12px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+.wa-overlay.open { opacity: 1; pointer-events: all; }
+.wa-card {
+  background: var(--white); border-radius: var(--radius-lg);
+  width: 100%; max-width: 400px; padding: clamp(22px, 5vw, 32px) clamp(18px, 4vw, 28px) 26px;
+  position: relative; transform: scale(0.92); transition: transform 0.3s;
+  max-height: 90vh; overflow-y: auto;
+}
+.wa-overlay.open .wa-card { transform: scale(1); }
+.wa-close { position: absolute; top: 13px; right: 13px; width: 28px; height: 28px; background: var(--bg2); border: none; border-radius: 7px; cursor: pointer; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; color: var(--muted); }
+.wa-card h3 { font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 900; text-align: center; margin-bottom: 5px; }
+.wa-summary { background: var(--bg); border-radius: var(--radius); padding: 12px; margin-bottom: 16px; font-size: 0.8rem; }
+.wa-row { display: flex; justify-content: space-between; padding: 4px 0; color: var(--muted); }
+.wa-row:not(:last-child) { border-bottom: 1px solid var(--border); padding-bottom: 7px; margin-bottom: 7px; }
+.wa-row span:last-child { color: var(--text); font-weight: 600; }
+.wa-go { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px; border-radius: var(--radius); background: #25d366; color: #fff; font-weight: 700; font-size: 0.88rem; transition: all 0.2s; border: none; cursor: pointer; }
+.wa-go:hover { background: #1db954; transform: translateY(-1px); }
+.wa-later { display: block; text-align: center; margin-top: 9px; color: var(--muted); font-size: 0.76rem; cursor: pointer; text-decoration: underline; }
+
+/* ═══════════════════════════════════════════════
+   TOAST
+═══════════════════════════════════════════════ */
+.toast {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px);
+  background: var(--text); color: #fff; padding: 10px 20px; border-radius: 30px;
+  font-size: 0.8rem; font-weight: 600; z-index: 9999;
+  white-space: nowrap; transition: transform 0.35s; pointer-events: none;
+  max-width: calc(100vw - 32px); text-align: center;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ═══════════════════════════════════════════════
+   MOBILE NAV PANEL
+═══════════════════════════════════════════════ */
+.mobile-nav-panel {
+  display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 2000; background: var(--white); padding: 20px; overflow-y: auto;
+}
+.mobile-nav-panel.open { display: block; }
+.mobile-nav-close { position: absolute; top: 14px; right: 14px; background: none; border: 1.5px solid var(--border2); border-radius: 8px; padding: 7px 9px; cursor: pointer; font-size: 0.95rem; }
+.mobile-nav-title { font-family: 'Fraunces', serif; font-size: 1.25rem; font-weight: 900; margin: 38px 0 18px; }
+.mobile-nav-link { display: flex; align-items: center; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; font-weight: 600; color: var(--text2); cursor: pointer; }
+.mobile-nav-link:hover, .mobile-nav-link.active { color: var(--accent); }
+
+/* ═══════════════════════════════════════════════
+   SOCIAL ICONS
+═══════════════════════════════════════════════ */
+.social-icon { width: 38px; height: 38px; background: var(--bg2); border: 1.5px solid var(--border); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; transition: all 0.2s; overflow: hidden; }
+.social-icon:hover { border-color: var(--accent); background: var(--accent-xlight); }
+.social-icon svg { width: 18px; height: 18px; }
+.social-icon.ig svg { fill: url(#igGrad); }
+.social-icon.tt svg { fill: #000; }
+.social-icon.fb svg { fill: #1877F2; }
+
+/* ═══════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════ */
+.site-footer { background: var(--white); border-top: 1.5px solid var(--border); padding: clamp(28px, 5vw, 40px) var(--page-px); margin-top: 20px; }
+.footer-inner { max-width: 1440px; margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 28px; }
+.footer-col { min-width: 140px; }
+.footer-col-title { font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin-bottom: 12px; }
+.footer-links { display: flex; flex-direction: column; gap: 7px; }
+.footer-links a { font-size: 0.83rem; color: var(--text2); cursor: pointer; }
+.footer-links a:hover { color: var(--accent); }
+.footer-contact { display: flex; flex-direction: column; gap: 7px; font-size: 0.83rem; color: var(--text2); }
+.footer-bottom { max-width: 1440px; margin: 20px auto 0; padding-top: 18px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.footer-bottom span { font-size: 0.73rem; color: var(--muted); }
+@media (max-width: 640px) {
+  .footer-inner { gap: 20px; }
+  .footer-col { min-width: 120px; }
+}
+
+/* ═══════════════════════════════════════════════
+   UTILITY
+═══════════════════════════════════════════════ */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute;">
+  <defs>
+    <linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#f09433"/>
+      <stop offset="25%" style="stop-color:#e6683c"/>
+      <stop offset="50%" style="stop-color:#dc2743"/>
+      <stop offset="75%" style="stop-color:#cc2366"/>
+      <stop offset="100%" style="stop-color:#bc1888"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <strong>🚚 Free Delivery</strong><span>on orders above $39</span>
+  <strong class="hide-xs">✦ 100% Authentic</strong><span class="hide-xs">Verified supplements</span>
+  <strong>📍 Hargeisa, Somaliland</strong>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-main">
+    <a class="logo" onclick="showHome()">
+      <div class="logo-mark">
+        <img src="https://saedhassan0.github.io/Fitsom-Essentials/Fitsom Images/Logo/Logo.jpeg" onerror="this.style.display='none';this.parentElement.innerHTML='FS';" alt="Fitsom">
+      </div>
+      <div class="logo-text">FIT<span>SOM</span></div>
+    </a>
+
+    <div class="search-wrap" id="searchWrap">
+      <div class="search-bar">
+        <input type="text" placeholder="Search vitamins, collagen, creatine…" id="searchInput" autocomplete="off" oninput="handleSearchInput(this.value)" onkeydown="handleSearchKey(event)">
+        <button class="search-btn" onclick="doSearch()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          Search
+        </button>
+      </div>
+      <div class="search-suggestions" id="searchSuggestions"></div>
+    </div>
+
+    <div class="header-actions">
+      <div id="authGuestArea" style="display:flex;align-items:center;gap:7px;">
+        <a class="auth-btn-login" href="auth.html?tab=login">Log In</a>
+        <a class="auth-btn-signup" href="auth.html?tab=signup">Sign Up</a>
+      </div>
+      <div id="authUserArea" style="display:none;align-items:center;gap:9px;">
+        <div class="user-greeting">
+          <div class="user-avatar-sm" id="userAvatarSm">?</div>
+          <span id="userNameDisplay"></span>
+        </div>
+        <button class="auth-logout-btn" onclick="logoutUser()">Log out</button>
+      </div>
+
+      <a href="#" class="hdr-btn" onclick="showFavorites();return false;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        Favorites
+      </a>
+
+      <button class="cart-hdr-btn" onclick="openCartDrawer()" title="View cart">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span>Cart</span>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+
+      <a href="https://wa.me/2520638620172" target="_blank" class="hdr-btn primary wa-hdr-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+      <button class="hamburger" id="hamburger" onclick="openMobileNav()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="handleCartOverlayClick(event)">
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+      <div class="cart-drawer-title">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        Your Cart
+        <span style="font-size:0.75rem;font-weight:600;color:var(--muted);" id="cartItemCountLabel"></span>
+      </div>
+      <button class="cart-close-btn" onclick="closeCartDrawer()">✕</button>
+    </div>
+    <div class="cart-body" id="cartBody"></div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-summary-row"><span>Subtotal</span><span id="cartSubtotal">$0</span></div>
+      <div class="cart-summary-row"><span>Delivery</span><span id="cartDelivery">Calculated at checkout</span></div>
+      <div class="cart-summary-row total-row"><span>Estimated Total</span><span id="cartTotal">$0</span></div>
+      <button class="cart-checkout-btn" onclick="cartCheckoutViaWA()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Order All via WhatsApp
+      </button>
+      <div class="cart-pay-divider"><span>or pay directly</span></div>
+      <div class="cart-mobile-pays">
+        <button class="cart-pay-btn zaad" onclick="cartPayViaUssd('zaad')">💚 Pay with Zaad</button>
+        <button class="cart-pay-btn edahab" onclick="cartPayViaUssd('edahab')">🟠 Pay with eDahab</button>
+      </div>
+      <div class="cart-qr-panel" id="cartQrPanel">
+        <div class="cart-qr-title">📱 Scan to pay your cart total</div>
+        <div class="cart-qr-row">
+          <div class="cart-qr-item">
+            <div class="cart-qr-canvas-wrap" id="cartQrZaad"></div>
+            <div class="cart-qr-method-badge zaad">💚 Zaad</div>
+            <div class="cart-qr-ussd-mono" id="cartQrZaadLabel"></div>
+          </div>
+          <div class="cart-qr-item">
+            <div class="cart-qr-canvas-wrap" id="cartQrEdahab"></div>
+            <div class="cart-qr-method-badge edahab">🟠 eDahab</div>
+            <div class="cart-qr-ussd-mono" id="cartQrEdahabLabel"></div>
+          </div>
+        </div>
+        <div class="cart-qr-hint">📷 Point your camera at a QR code to open the dialer. Pay, then confirm via WhatsApp.</div>
+      </div>
+      <div class="cart-pay-section-toggle" id="cartConfirmToggle" onclick="toggleCartConfirm()">
+        <span>✅ I've paid — confirm transaction</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="cart-pay-expanded" id="cartConfirmExpanded">
+        <div class="cart-confirm-form">
+          <div class="cart-form-row">
+            <div class="cart-form-group">
+              <label class="cart-form-label">Phone Number</label>
+              <input class="cart-form-input" type="tel" id="cartCfPhone" placeholder="+252 6X XXX XXXX">
+            </div>
+            <div class="cart-form-group">
+              <label class="cart-form-label">Payment Method</label>
+              <select class="cart-form-select" id="cartCfMethod">
+                <option value="">Select…</option>
+                <option value="zaad">💚 Zaad</option>
+                <option value="edahab">🟠 eDahab</option>
+              </select>
+            </div>
+            <div class="cart-form-group full">
+              <label class="cart-form-label">Transaction ID / Reference</label>
+              <input class="cart-form-input" type="text" id="cartCfTxn" placeholder="e.g. TIX12345678">
+            </div>
+          </div>
+          <button class="cart-confirm-submit" onclick="submitCartOrder()">✅ Confirm & Send via WhatsApp</button>
+        </div>
+      </div>
+      <button class="cart-continue-btn" onclick="closeCartDrawer()">← Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-bar">
+  <div class="nav-inner">
+    <a class="nav-link active" id="navHome" onclick="showHome()">🏠 Home</a>
+    <a class="nav-link" id="navAll" onclick="showCat('all')">All Products</a>
+    <a class="nav-link" id="navCol" onclick="showCat('collagen')">Collagen</a>
+    <a class="nav-link" id="navSports" onclick="showCat('sports')">Sports</a>
+    <a class="nav-link" id="navVit" onclick="showCat('vitamins')">Vitamins</a>
+    <a class="nav-link" id="navMin" onclick="showCat('minerals')">Minerals</a>
+    <a class="nav-link" id="navDiscount" onclick="showCat('discount')" style="color:var(--red);">🔥 Discount <span class="nav-badge">HOT</span></a>
+    <a class="nav-link" id="navBest" onclick="showCat('bestsellers')">⭐ Best Sellers</a>
+    <a class="nav-link" id="navAdmin" href="auth.html?view=admin" style="display:none;color:var(--orange);font-weight:800;">🛡️ Admin</a>
+  </div>
+</div>
+
+<!-- MOBILE NAV PANEL -->
+<div class="mobile-nav-panel" id="mobileNavPanel">
+  <button class="mobile-nav-close" onclick="closeMobileNav()">✕</button>
+  <div class="mobile-nav-title">Fitsom Menu</div>
+  <div class="mobile-nav-link active" onclick="showHome();closeMobileNav()">🏠 Home</div>
+  <div class="mobile-nav-link" onclick="showCat('all');closeMobileNav()">📦 All Products</div>
+  <div class="mobile-nav-link" onclick="showCat('collagen');closeMobileNav()">💊 Collagen</div>
+  <div class="mobile-nav-link" onclick="showCat('sports');closeMobileNav()">💪 Sports</div>
+  <div class="mobile-nav-link" onclick="showCat('vitamins');closeMobileNav()">🌿 Vitamins</div>
+  <div class="mobile-nav-link" onclick="showCat('minerals');closeMobileNav()">⚗️ Minerals</div>
+  <div class="mobile-nav-link" onclick="showFavorites();closeMobileNav()">❤️ Favorites</div>
+  <div class="mobile-nav-link" onclick="openCartDrawer();closeMobileNav()">🛒 Cart <span id="mobileCartCount" style="font-size:0.7rem;color:var(--red);font-weight:800;"></span></div>
+  <div class="mobile-nav-link" onclick="showCat('discount');closeMobileNav()" style="color:var(--red);">🔥 Discount</div>
+  <div class="mobile-nav-link" onclick="showCat('bestsellers');closeMobileNav()">⭐ Best Sellers</div>
+  <a class="mobile-nav-link" id="mobileNavAdmin" href="auth.html?view=admin" style="display:none;color:var(--orange);font-weight:800;text-decoration:none;">🛡️ Admin Panel</a>
+  <div id="mobileAuthGuest">
+    <div class="mobile-nav-link" onclick="window.location.href='auth.html?tab=login';closeMobileNav();" style="color:var(--accent);">🔑 Log In</div>
+    <div class="mobile-nav-link" onclick="window.location.href='auth.html?tab=signup';closeMobileNav();" style="color:var(--accent);font-weight:800;">✨ Sign Up</div>
+  </div>
+  <div id="mobileAuthUser" style="display:none;">
+    <div class="mobile-nav-link" style="color:var(--muted);font-size:0.83rem;" id="mobileUserName"></div>
+    <div class="mobile-nav-link" onclick="logoutUser();closeMobileNav();" style="color:var(--red);">↩️ Log Out</div>
+  </div>
+  <div style="margin-top:16px;">
+    <div style="display:flex;align-items:center;background:var(--bg);border:1.5px solid var(--border2);border-radius:40px;overflow:hidden;">
+      <input type="text" id="mobileSearchInput" placeholder="Search products…"
+        style="flex:1;background:none;border:none;outline:none;padding:11px 16px;font-size:0.86rem;"
+        onkeydown="if(event.key==='Enter'){doMobileSearch();}">
+      <button style="background:var(--accent);border:none;cursor:pointer;padding:11px 18px;color:#fff;font-size:0.83rem;font-weight:600;" onclick="doMobileSearch()">Search</button>
+    </div>
+  </div>
+  <a href="https://wa.me/2520638620172" target="_blank" class="hdr-btn primary" style="display:flex;justify-content:center;margin-top:14px;border-radius:var(--radius);">WhatsApp Us</a>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     HOME PAGE
+═══════════════════════════════════════════════ -->
+<div id="homePage">
+  <!-- Delivery bar -->
+  <div class="delivery-bar">
+    <div class="delivery-bar-inner">
+      <div class="delivery-item">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        Free delivery above $39
+      </div>
+      <div class="delivery-item">⏱ Fast delivery in Hargeisa</div>
+      <div class="delivery-item">📞 Available 24/7 on WhatsApp</div>
+    </div>
+  </div>
+
+  <!-- Hero carousel -->
+  <div class="hero-carousel" id="heroCarousel">
+    <div class="hero-slides" id="heroSlides">
+      <div class="hero-slide hero-slide-1">
+        <img class="hero-bg-img" src="images/s1a.png" alt="" onload="this.classList.add('loaded')" onerror="this.style.display='none'">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <div class="hero-slide-badge">🏆 Best Sellers 2025</div>
+          <h2>Premium Supplements<br>Delivered to You</h2>
+          <p>100% authentic vitamins, minerals, collagen &amp; sports supplements — now in Hargeisa.</p>
+          <a class="hero-cta" onclick="showCat('bestsellers')">Shop Best Sellers →</a>
+          <a class="hero-cta-outline" href="https://wa.me/2520638620172" target="_blank">WhatsApp Us</a>
+        </div>
+      </div>
+      <div class="hero-slide hero-slide-2">
+        <img class="hero-bg-img" src="images/s2a.png" alt="" onload="this.classList.add('loaded')" onerror="this.style.display='none'">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <div class="hero-slide-badge">✨ Collagen Collection</div>
+          <h2>Glow From the<br>Inside Out</h2>
+          <p>Hydrolyzed collagen peptides for radiant skin, strong joints &amp; healthy hair.</p>
+          <a class="hero-cta" onclick="showCat('collagen')">Explore Collagen →</a>
+          <a class="hero-cta-outline" onclick="showCat('discount')">🔥 See Discounts</a>
+        </div>
+      </div>
+      <div class="hero-slide hero-slide-3">
+        <img class="hero-bg-img" src="images/s3.png" alt="" onload="this.classList.add('loaded')" onerror="this.style.display='none'">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <div class="hero-slide-badge">💪 Sports Nutrition</div>
+          <h2>Train Harder.<br>Recover Faster.</h2>
+          <p>Creatine, whey protein, mass gainers &amp; pre-workouts — everything your gym routine needs.</p>
+          <a class="hero-cta" onclick="showCat('sports')">Shop Sports →</a>
+          <a class="hero-cta-outline" onclick="showCat('discount')">🔥 Up to 20% Off</a>
+        </div>
+      </div>
+    </div>
+    <button class="hero-arrow prev" onclick="heroSlide(-1)">&#8249;</button>
+    <button class="hero-arrow next" onclick="heroSlide(1)">&#8250;</button>
+    <div class="hero-dots">
+      <button class="hero-dot active" onclick="goToSlide(0)"></button>
+      <button class="hero-dot" onclick="goToSlide(1)"></button>
+      <button class="hero-dot" onclick="goToSlide(2)"></button>
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <div class="cat-strip">
+    <div class="section-title">
+      <h2>Shop by <em>Category</em></h2>
+      <a class="view-all-link" onclick="showCat('all')">View all →</a>
+    </div>
+    <div class="cats-grid">
+      <div class="cat-chip" onclick="showCat('vitamins')"><div class="cat-chip-icon">🌿</div><div class="cat-chip-label">Vitamins</div></div>
+      <div class="cat-chip" onclick="showCat('minerals')"><div class="cat-chip-icon">⚗️</div><div class="cat-chip-label">Minerals</div></div>
+      <div class="cat-chip" onclick="showCat('collagen')"><div class="cat-chip-icon">✨</div><div class="cat-chip-label">Collagen</div></div>
+      <div class="cat-chip" onclick="showCat('sports')"><div class="cat-chip-icon">💪</div><div class="cat-chip-label">Gym</div></div>
+      <div class="cat-chip" onclick="showCat('bestsellers')"><div class="cat-chip-icon">🏋️</div><div class="cat-chip-label">Best Sellers</div></div>
+      <div class="cat-chip" onclick="showCat('discount')"><div class="cat-chip-icon">🔥</div><div class="cat-chip-label">Discount</div></div>
+    </div>
+  </div>
+
+  <!-- Discount strip -->
+  <div class="discount-strip-wrap">
+    <div class="discount-strip">
+      <div class="sale-left">
+        <div class="sale-pct">Up to<br>20% off</div>
+        <div class="sale-text">
+          <h3>Weekend Flash Discount</h3>
+          <p>Select collagen, vitamins &amp; sports supplements — limited time.</p>
+        </div>
+      </div>
+      <button class="btn-sale" onclick="showCat('discount')">Shop Discount →</button>
+    </div>
+  </div>
+
+  <!-- Main layout -->
+  <div class="main-layout">
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-heading">Categories</div>
+        <div class="sidebar-section">
+          <div class="sidebar-cat active" onclick="filterSidebar('all',this)">All Products <span class="sidebar-cat-count">50</span></div>
+          <div class="sidebar-cat" onclick="filterSidebar('collagen',this)">Collagen <span class="sidebar-cat-count">8</span></div>
+          <div class="sidebar-cat" onclick="filterSidebar('sports',this)">Sports &amp; Gym <span class="sidebar-cat-count">13</span></div>
+          <div class="sidebar-cat" onclick="filterSidebar('vitamins',this)">Vitamins <span class="sidebar-cat-count">16</span></div>
+          <div class="sidebar-cat" onclick="filterSidebar('minerals',this)">Minerals <span class="sidebar-cat-count">12</span></div>
+          <div class="sidebar-cat" onclick="filterSidebar('discount',this)" style="color:var(--red);">🔥 Discount <span class="sidebar-cat-count">9</span></div>
+        </div>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-heading">Delivery</div>
+        <div class="sidebar-section">
+          <div class="sidebar-delivery-badge">🚚 Free delivery on $39+</div>
+          <div class="sidebar-delivery-badge">📍 Hargeisa, Somaliland</div>
+        </div>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-heading">Customer Rating</div>
+        <div class="sidebar-section">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:7px;cursor:pointer;"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><span style="font-size:0.78rem;color:var(--text2);">4.5 &amp; up</span></div>
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:7px;cursor:pointer;"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star empty">★</span></div><span style="font-size:0.78rem;color:var(--text2);">4.0 &amp; up</span></div>
+          <div style="display:flex;align-items:center;gap:6px;cursor:pointer;"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star empty">★</span><span class="star empty">★</span></div><span style="font-size:0.78rem;color:var(--text2);">3.0 &amp; up</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <div>
+      <!-- Best Sellers grid -->
+      <div style="margin-bottom:32px;">
+        <div class="section-title">
+          <h2>⭐ Best <em>Sellers</em></h2>
+          <a class="view-all-link" onclick="showCat('bestsellers')">View all →</a>
+        </div>
+        <div class="product-toolbar">
+          <div class="toolbar-tabs">
+            <button class="toolbar-tab active" onclick="setHomeFilter('all',this)">All</button>
+            <button class="toolbar-tab" onclick="setHomeFilter('collagen',this)">Collagen</button>
+            <button class="toolbar-tab" onclick="setHomeFilter('sports',this)">Sports</button>
+            <button class="toolbar-tab" onclick="setHomeFilter('vitamins',this)">Vitamins</button>
+            <button class="toolbar-tab" onclick="setHomeFilter('minerals',this)">Minerals</button>
+          </div>
+          <div class="toolbar-right">
+            <span class="results-count" id="homeResultsCount">Showing all</span>
+            <div class="price-filter-inline">
+              <span style="font-size:0.73rem;color:var(--muted);font-weight:600;">$</span>
+              <input class="price-input-sm" type="number" placeholder="Min" id="priceMin" value="0">
+              <span style="color:var(--muted);">–</span>
+              <input class="price-input-sm" type="number" placeholder="Max" id="priceMax" value="200">
+              <button class="price-apply-btn" onclick="applyPriceFilter()">Go</button>
+            </div>
+            <select class="sort-select" onchange="sortHomeProducts(this.value)">
+              <option value="default">Sort: Featured</option>
+              <option value="price-asc">Price: Low → High</option>
+              <option value="price-desc">Price: High → Low</option>
+              <option value="name-asc">Name: A–Z</option>
+            </select>
+          </div>
+        </div>
+        <div class="pg" id="homeGrid"></div>
+        <div class="mobile-product-scroll" id="homeGridMobile"></div>
+        <div class="bs-pagination" id="bsPagination"></div>
+      </div>
+
+      <!-- Reviews -->
+      <div style="margin-top:36px;margin-bottom:32px;">
+        <div class="section-title"><h2>💬 Customer <em>Reviews</em></h2></div>
+        <div class="reviews-section">
+          <div class="reviews-overview">
+            <div class="reviews-score">
+              <div class="big-num">4.8</div>
+              <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+              <div class="total">Based on 248 reviews</div>
+            </div>
+            <div class="reviews-bars">
+              <div class="reviews-bar-row"><span class="reviews-bar-label">5 ★</span><div class="reviews-bar-track"><div class="reviews-bar-fill" style="width:78%"></div></div><span class="reviews-bar-pct">78%</span></div>
+              <div class="reviews-bar-row"><span class="reviews-bar-label">4 ★</span><div class="reviews-bar-track"><div class="reviews-bar-fill" style="width:14%"></div></div><span class="reviews-bar-pct">14%</span></div>
+              <div class="reviews-bar-row"><span class="reviews-bar-label">3 ★</span><div class="reviews-bar-track"><div class="reviews-bar-fill" style="width:5%"></div></div><span class="reviews-bar-pct">5%</span></div>
+              <div class="reviews-bar-row"><span class="reviews-bar-label">2 ★</span><div class="reviews-bar-track"><div class="reviews-bar-fill" style="width:2%"></div></div><span class="reviews-bar-pct">2%</span></div>
+              <div class="reviews-bar-row"><span class="reviews-bar-label">1 ★</span><div class="reviews-bar-track"><div class="reviews-bar-fill" style="width:1%"></div></div><span class="reviews-bar-pct">1%</span></div>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="review-top"><div class="reviewer"><div class="reviewer-avatar">FA</div><div><div class="reviewer-name">Faadumo A.</div><div class="stars" style="gap:1px;margin-top:2px;"><span class="star" style="font-size:0.75rem">★</span><span class="star" style="font-size:0.75rem">★</span><span class="star" style="font-size:0.75rem">★</span><span class="star" style="font-size:0.75rem">★</span><span class="star" style="font-size:0.75rem">★</span></div></div></div><span class="review-date">April 2025</span></div>
+            <div class="review-body">I've been using the hydrolyzed collagen for two months now. My skin has become noticeably clearer and healthier. The delivery was fast and the product was genuine.</div>
+            <div class="review-verified">✅ Verified Purchase</div>
+          </div>
+          <div class="review-card">
+            <div class="review-top"><div class="reviewer"><div class="reviewer-avatar" style="background:var(--blue);">MH</div><div><div class="reviewer-name">Mohamed H.</div><div class="stars" style="gap:1px;margin-top:2px;"><span class="star" style="font-size:0.75rem">★</span><span class="star" style="font-size:0.75rem">★</span><span class="star" style="font-size:0.75rem">★</span><span class="star" style="font-size:0.75rem">★</span><span class="star" style="font-size:0.75rem">★</span></div></div></div><span class="review-date">March 2025</span></div>
+            <div class="review-body">The combination of Whey Gold Standard and Creatine worked incredibly well for my training. Ordering through WhatsApp was simple and the product arrived the very next day.</div>
+            <div class="review-verified">✅ Verified Purchase</div>
+          </div>
+          <div class="review-card">
+            <div class="review-top"><div class="reviewer"><div class="reviewer-avatar" style="background:var(--orange);">SA</div><div><div class="reviewer-name">Sahra A.</div><div class="stars" style="gap:1px;margin-top:2px;"><span class="star" style="font-size:0.75rem">★</span><span class="star" style="font-size:0.75rem">★</span><span class="star" style="font-size:0.75rem">★</span><span class="star" style="font-size:0.75rem">★</span><span class="star empty" style="font-size:0.75rem">★</span></div></div></div><span class="review-date">February 2025</span></div>
+            <div class="review-body">The vitamin selection is excellent — especially the D3+K2 and Magnesium Glycinate. Very professional and knowledgeable team.</div>
+            <div class="review-verified">✅ Verified Purchase</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <a class="logo" onclick="showHome()" style="margin-bottom:12px;display:inline-flex;">
+          <div class="logo-mark"><img src="https://saedhassan0.github.io/Fitsom-Essentials/Fitsom Images/Logo/Logo.jpeg" onerror="this.style.display='none';this.parentElement.innerHTML='FS';" alt="Fitsom"></div>
+          <div class="logo-text" style="margin-left:9px;">FIT<span>SOM</span></div>
+        </a>
+        <p style="font-size:0.8rem;color:var(--muted);max-width:220px;line-height:1.6;margin-top:8px;">Premium authentic supplements in Hargeisa, Somaliland. Your health, our passion.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Categories</div>
+        <div class="footer-links">
+          <a onclick="showCat('collagen')">Collagen</a>
+          <a onclick="showCat('sports')">Sports Supplements</a>
+          <a onclick="showCat('vitamins')">Vitamins</a>
+          <a onclick="showCat('minerals')">Minerals</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-contact">
+          <span>📍 Hargeisa, Somaliland</span>
+          <span>📞 (+252) 063 8620172</span>
+          <span>✉️ info@fitsomessentials.com</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Social</div>
+        <div style="display:flex;gap:9px;flex-wrap:wrap;">
+          <a href="https://www.instagram.com/fitsom_essentials" target="_blank" class="social-icon ig" title="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@fitsom_essentials" target="_blank" class="social-icon tt" title="TikTok">
+            <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/p/FitSom-Essentials-61566164657053/" target="_blank" class="social-icon fb" title="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Fitsom Essentials. All rights reserved.</span>
+      <span style="color:var(--border2);">Developed by Assad Creativity</span>
+    </div>
+  </footer>
+</div>
+
+<!-- PRODUCTS LIST PAGE -->
+<div id="productsPage">
+  <button class="back-btn" onclick="showHome()">← Back to Home</button>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px;flex-wrap:wrap;gap:12px;">
+    <div>
+      <h1 id="productsPageTitle" style="font-family:'Fraunces',serif;font-size:clamp(1.5rem,4vw,2rem);font-weight:900;letter-spacing:-0.5px;margin-bottom:4px;"></h1>
+      <p id="productsPageSub" style="color:var(--muted);font-size:0.88rem;"></p>
+    </div>
+    <select class="sort-select" onchange="sortAllProducts(this.value)" style="padding:9px 14px;">
+      <option value="default">Sort: Featured</option>
+      <option value="price-asc">Price: Low to High</option>
+      <option value="price-desc">Price: High to Low</option>
+      <option value="name-asc">Name: A–Z</option>
+    </select>
+  </div>
+  <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px;" id="catFilterTabs"></div>
+  <div class="pg" id="allProductsGrid"></div>
+  <div class="mobile-product-scroll" id="allProductsMobile"></div>
+</div>
+
+<!-- SEARCH PAGE -->
+<div id="searchPage">
+  <button class="back-btn" onclick="showHome()">← Back to Home</button>
+  <h1 id="searchPageTitle" style="font-family:'Fraunces',serif;font-size:clamp(1.5rem,4vw,2rem);font-weight:900;letter-spacing:-0.5px;margin-bottom:4px;"></h1>
+  <p id="searchPageSub" style="color:var(--muted);font-size:0.88rem;margin-bottom:22px;"></p>
+  <div class="pg" id="searchGrid"></div>
+  <div class="mobile-product-scroll" id="searchGridMobile"></div>
+</div>
+
+<!-- PRODUCT DETAIL PAGE -->
+<div id="productPage" class="det-page">
+  <button class="back-btn" onclick="goBack()">← Back</button>
+  <div class="det-layout">
+    <div class="det-img-wrap"><img id="dImg" alt="Product"></div>
+    <div class="det-info">
+      <div class="det-cat-tag" id="dCat"></div>
+      <h2 class="det-title" id="dTitle"></h2>
+      <div class="det-tagline" id="dTagline"></div>
+      <div class="det-stars-row">
+        <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <span style="font-size:0.8rem;color:var(--muted);">4.8 (142 reviews)</span>
+        <span style="font-size:0.78rem;color:var(--accent);font-weight:600;margin-left:5px;">✅ Verified</span>
+      </div>
+      <div class="det-price-box">
+        <div class="det-price" id="dPrice">—</div>
+        <div class="det-price-note">All prices in USD · Tax included</div>
+      </div>
+      <div class="det-delivery-box">🚚 <span>Free delivery on orders above $39 · Fast delivery in Hargeisa</span></div>
+      <div class="det-specs" id="dSpecs"></div>
+      <p class="det-desc" id="dDesc"></p>
+      <button class="det-atc-btn" id="detAtcBtn" onclick="addDetailProductToCart()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        Add to Cart
+      </button>
+      <div class="qr-panel det-pay-section" id="dQrPanel">
+        <div class="qr-panel-label">📱 Scan to pay with your phone</div>
+        <div class="qr-row">
+          <div class="qr-item">
+            <div class="qr-canvas-wrap" id="dQrZaad"></div>
+            <div class="qr-method-badge zaad">💚 Zaad</div>
+            <div class="qr-ussd-mono" id="dQrZaadLabel"></div>
+          </div>
+          <div class="qr-item">
+            <div class="qr-canvas-wrap" id="dQrEdahab"></div>
+            <div class="qr-method-badge edahab">🟠 eDahab</div>
+            <div class="qr-ussd-mono" id="dQrEdahabLabel"></div>
+          </div>
+        </div>
+        <div class="qr-hint">📷 Point your camera at a QR code to open the dialer. After payment, confirm below.</div>
+      </div>
+      <div class="det-confirm-form" id="dConfirmForm">
+        <div class="qr-panel-label" style="margin-bottom:12px;">✅ Confirm Your Payment</div>
+        <div class="dcf-grid">
+          <div class="dcf-group"><label class="dcf-label">Phone Number</label><input class="dcf-input" type="tel" id="dcfPhone" placeholder="+252 6X XXX XXXX"></div>
+          <div class="dcf-group"><label class="dcf-label">Payment Method</label><select class="dcf-select" id="dcfMethod"><option value="">Select…</option><option value="zaad">💚 Zaad</option><option value="edahab">🟠 eDahab</option></select></div>
+          <div class="dcf-group full"><label class="dcf-label">Transaction ID / Reference</label><input class="dcf-input" type="text" id="dcfTxn" placeholder="e.g. TIX12345678"></div>
+        </div>
+        <button class="dcf-submit" id="dcfBtn" onclick="submitDesktopOrder()">✅ Confirm My Payment</button>
+      </div>
+      <div class="det-mobile-pays" style="display:none;">
+        <a id="dZaadBtn" class="det-pay-btn zaad" href="#">💚 Pay with Zaad</a>
+        <a id="dEdahabBtn" class="det-pay-btn edahab" href="#">🟠 Pay with eDahab</a>
+      </div>
+      <a class="det-wa-btn" id="dWaBtn" href="#" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Order on WhatsApp
+      </a>
+      <div class="trust-badges">
+        <div class="trust-badge">✅ Genuine Product</div>
+        <div class="trust-badge">🚚 Fast Delivery</div>
+        <div class="trust-badge">💬 24/7 Support</div>
+        <div class="trust-badge">↩️ Easy Returns</div>
+      </div>
+    </div>
+  </div>
+  <div style="background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:clamp(16px,4vw,28px);margin-top:22px;">
+    <div class="det-tabs">
+      <div class="det-tab active" onclick="switchTab('overview',this)">Product Overview</div>
+      <div class="det-tab" onclick="switchTab('details',this)">Details</div>
+      <div class="det-tab" onclick="switchTab('reviews',this)">Reviews (142)</div>
+    </div>
+    <div class="det-tab-content active" id="tab-overview">
+      <p id="tabOverviewText" style="color:var(--text2);line-height:1.8;font-size:0.88rem;"></p>
+    </div>
+    <div class="det-tab-content" id="tab-details">
+      <div id="tabDetailsContent" style="font-size:0.86rem;color:var(--text2);"></div>
+    </div>
+    <div class="det-tab-content" id="tab-reviews">
+      <div style="display:flex;gap:9px;align-items:center;margin-bottom:16px;">
+        <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <span style="font-weight:700;font-size:0.95rem;">4.8</span><span style="color:var(--muted);font-size:0.8rem;">(142 verified reviews)</span>
+      </div>
+      <div class="review-card"><div class="review-top"><div class="reviewer"><div class="reviewer-avatar">AM</div><div><div class="reviewer-name">Ahmed M.</div></div></div><span class="review-date">May 2025</span></div><div class="review-body">Exactly what was described. Fast shipping, genuine product. Will order again.</div><div class="review-verified">✅ Verified Purchase</div></div>
+      <div class="review-card"><div class="review-top"><div class="reviewer"><div class="reviewer-avatar" style="background:var(--orange);">HI</div><div><div class="reviewer-name">Hodan I.</div></div></div><span class="review-date">April 2025</span></div><div class="review-body">Best supplement store in Hargeisa. Great quality and the team is super helpful via WhatsApp.</div><div class="review-verified">✅ Verified Purchase</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FAVORITES PAGE -->
+<div id="favsPage">
+  <button class="back-btn" onclick="showHome()">← Back to Home</button>
+  <h1 style="font-family:'Fraunces',serif;font-size:clamp(1.5rem,4vw,2rem);font-weight:900;margin-bottom:6px;">❤️ Your <em style="font-style:italic;color:var(--accent);">Favorites</em></h1>
+  <p style="color:var(--muted);margin-bottom:22px;">Products you've saved for later.</p>
+  <div class="pg" id="favsGrid"></div>
+  <div class="mobile-product-scroll" id="favsGridMobile"></div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="pay-overlay" id="payOverlay" onclick="handlePayOverlayClick(event)">
+  <div class="pay-sheet" id="paySheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-product-row">
+      <div class="sheet-img"><img id="sheetImg" src="" alt=""></div>
+      <div>
+        <div id="sheetName" style="font-weight:700;font-size:0.88rem;color:var(--text);margin-bottom:3px;"></div>
+        <div id="sheetPrice" style="font-family:'Fraunces',serif;font-size:1.05rem;font-weight:900;color:var(--text);"></div>
+      </div>
+    </div>
+    <div id="sheetStepDial">
+      <div class="sheet-step-label">Tap to open your dialer</div>
+      <a class="ussd-btn zaad" id="sheetZaadLink" href="#" onclick="onSheetDial('zaad')">
+        <div class="ussd-icon">💚</div>
+        <div class="ussd-info"><strong>Pay with Zaad</strong><div class="ussd-code" id="sheetZaadCode"></div></div>
+        <span class="ussd-arrow">›</span>
+      </a>
+      <a class="ussd-btn edahab" id="sheetEdahabLink" href="#" onclick="onSheetDial('edahab')">
+        <div class="ussd-icon">🟠</div>
+        <div class="ussd-info"><strong>Pay with eDahab</strong><div class="ussd-code" id="sheetEdahabCode"></div></div>
+        <span class="ussd-arrow">›</span>
+      </a>
+      <div class="sheet-instruction"><strong>How it works</strong>Tap a button — your dialer opens. Complete payment, then confirm your transaction ID.</div>
+      <button class="submit-btn" style="background:var(--bg2);color:var(--text2);border:1.5px solid var(--border2);" onclick="showSheetConfirm()">I've paid — enter transaction ID →</button>
+    </div>
+    <div id="sheetStepConfirm" class="sheet-confirm-step">
+      <div class="sheet-instruction"><strong>📱 Enter your transaction details</strong>After payment you'll receive an SMS with a reference number.</div>
+      <div class="form-group"><label class="form-label">Your Phone Number</label><input class="form-input" type="tel" id="sheetPhone" placeholder="+252 6X XXX XXXX"></div>
+      <div class="form-group"><label class="form-label">Transaction ID / Reference</label><input class="form-input" type="text" id="sheetTxn" placeholder="e.g. TIX12345678"></div>
+      <div class="form-group"><label class="form-label">Payment Method</label><select class="form-select" id="sheetMethod"><option value="">Select…</option><option value="zaad">Zaad</option><option value="edahab">eDahab</option></select></div>
+      <button class="submit-btn" id="sheetSubmitBtn" onclick="submitMobileOrder()">Confirm My Payment</button>
+      <a class="back-link" onclick="showSheetDial()">← Back to payment codes</a>
+    </div>
+  </div>
+</div>
+
+<!-- WA CONFIRM -->
+<div class="wa-overlay" id="waOverlay" onclick="handleWaOverlayClick(event)">
+  <div class="wa-card" id="waCard">
+    <button class="wa-close" onclick="closeWaConfirm()">✕</button>
+    <div id="waProductPreview" style="display:flex;align-items:center;gap:12px;background:var(--bg);border-radius:var(--radius);padding:11px;margin-bottom:16px;">
+      <div style="width:56px;height:56px;background:#fff;border-radius:9px;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;" id="waImg"></div>
+      <div><div id="waProductName" style="font-weight:700;font-size:0.88rem;color:var(--text);margin-bottom:3px;"></div><div id="waProductPrice" style="font-family:'Fraunces',serif;font-size:1.05rem;font-weight:900;"></div></div>
+    </div>
+    <h3 style="font-family:'Fraunces',serif;font-size:1.2rem;font-weight:900;text-align:center;margin-bottom:5px;">Payment Submitted! 🎉</h3>
+    <p style="color:var(--muted);font-size:0.8rem;text-align:center;line-height:1.6;margin-bottom:16px;">Tap below to send your order to us on WhatsApp for immediate confirmation.</p>
+    <div class="wa-summary" id="waSummary"></div>
+    <a class="wa-go" id="waGoBtn" href="#" target="_blank">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Open WhatsApp to Confirm
+    </a>
+    <span class="wa-later" onclick="closeWaConfirm()">I'll do this later</span>
+  </div>
+</div>
+
+<div class="toast" id="toastMsg"></div>
+
+<script>
+// ══════════════════════════════════════════════════
+// CONSTANTS
+// ══════════════════════════════════════════════════
+const ZAAD_NUMBER       = '64675044';
+const EDAHAB_MERCHANT   = '748540';
+const WA_NUMBER         = '2520638620172';
+const DISCOUNT_PRODUCTS = [0,2,8,10,21,23,28,35,37];
+const BESTSELLER_PRODUCTS = [0,1,8,9,10,21,23,28,35];
+const PRODUCTS_PER_PAGE = 9;
+const CART_KEY          = 'fitsom_cart';
+
+function ussdLink(t,a){return t==='zaad'?`tel:*889*${ZAAD_NUMBER}*${a}%23`:`tel:*110*${EDAHAB_MERCHANT}*${a}%23`;}
+function ussdDisplay(t,a){return t==='zaad'?`*889*${ZAAD_NUMBER}*${a}#`:`*110*${EDAHAB_MERCHANT}*${a}#`;}
+function fmtPrice(p){return '$'+Number(p).toLocaleString('en-US');}
+
+const IMAGES={
+  c1:'images/co3.jpeg',c2:'images/co2.jpeg',c3:'images/co7.jpeg',c4:'images/co4.jpeg',
+  c5:'images/co1.jpeg',c6:'images/co6.jpeg',c7:'images/co5.jpeg',c8:'images/co8.jpeg',
+  s1:'images/c4.jpeg',s2:'images/i100.jpeg',s3:'images/sm.jpeg',s4:'images/c100.jpeg',
+  s5:'images/cs.jpeg',s6:'images/cm.jfif',s7:'images/l2.jpeg',s8:'images/l1.jpeg',
+  s9:'images/wp.jpeg',s10:'images/bcaa.jpeg',s11:'images/hm.jpeg',s12:'images/ec.jpeg',
+  s13:'images/mt.jpeg',
+  v1:'images/gc.jpeg',v2:'images/vd3k2.jpeg',v3:'images/b12.jpeg',v4:'images/b1.jpeg',
+  v5:'images/bc.jpeg',v6:'images/e200.jpeg',v7:'images/va.jpeg',v8:'images/mk7.jpeg',
+  v9:'images/vd.jpeg',v10:'images/ni1.jpeg',v11:'images/b2.jpeg',v12:'images/b6.jpeg',
+  v13:'images/vd31.jpeg',v14:'images/vd32.jpeg',v15:'images/vk.jpeg',v16:'images/ni2.jpeg',
+  m1:'images/m1.jpeg',m2:'images/m2.jpeg',m3:'images/m3.jpeg',m4:'images/m4.jpeg',
+  m5:'images/m5.jpeg',m6:'images/m6.jpeg',m7:'images/m7.jpeg',m8:'images/m8.jpeg',
+  m9:'images/m9.jpeg',m10:'images/m10.jpeg',m11:'images/m11.jpeg',m12:'images/ca2.jpeg',
+};
+
+const products=[
+  {cat:'collagen',catLabel:'Collagen',price:35,name:'Hydrolyzed Collagen',tagline:'Rebuild from within — skin, joints, and connective tissue, all at once.',desc:'Your body produces less collagen with every passing year — and the effects show. Hydrolyzed Collagen Peptides Type I & III deliver the exact building blocks your body needs to replenish what time takes away.',img:IMAGES.c1,specs:[{l:'Type',v:'Type I & III'},{l:'Form',v:'Peptide Powder'},{l:'Source',v:'Grass-Fed Bovine'},{l:'Best For',v:'Skin, Hair, Joints'}]},
+  {cat:'collagen',catLabel:'Collagen',price:42,name:"Earth's Creation Collagen",tagline:'Beauty and gut health, united in one daily formula.',desc:"Earth's Creation Collagen with Probiotic combines premium hydrolyzed collagen peptides with a live-culture probiotic blend.",img:IMAGES.c2,specs:[{l:'Formula',v:'Collagen + Probiotic'},{l:'Form',v:'Capsules/Powder'},{l:'Key Benefit',v:'Beauty & Gut Health'},{l:'Flavour',v:'Natural'}]},
+  {cat:'collagen',catLabel:'Collagen',price:55,name:'Super Collagen (NeoCell)',tagline:"NeoCell's most complete collagen — three types, one powerhouse formula.",desc:'Delivering 6,000mg of clinically studied Types 1, 2, and 3 collagen peptides per serving.',img:IMAGES.c3,specs:[{l:'Types',v:'Type 1, 2 & 3'},{l:'Collagen/Serving',v:'6,000 mg'},{l:'Brand',v:'NeoCell'},{l:'Form',v:'Tablets / Powder'}]},
+  {cat:'collagen',catLabel:'Collagen',price:48,name:'NaturesPlus Collagen',tagline:'Whole-food collagen enriched with Vitamin C and hyaluronic acid.',desc:'Paired with Vitamin C and hyaluronic acid for lasting plumpness and hydration.',img:IMAGES.c4,specs:[{l:'Added Nutrients',v:'Vit C + Hyaluronic Acid'},{l:'Form',v:'Capsules'},{l:'Collagen Source',v:'Multi-source'},{l:'Certification',v:'Non-GMO'}]},
+  {cat:'collagen',catLabel:'Collagen',price:52,name:'Grassfed Collagen Peptides',tagline:'100% pasture-raised. Zero compromises on purity or conscience.',desc:'Sourced exclusively from 100% pasture-raised, grass-fed bovine — no hormones, antibiotics, or GMO feed.',img:IMAGES.c5,specs:[{l:'Source',v:'100% Grass-Fed Bovine'},{l:'GMO Status',v:'Non-GMO'},{l:'Hormones',v:'None Added'},{l:'Form',v:'Powder'}]},
+  {cat:'collagen',catLabel:'Collagen',price:46,name:'Youtheory Collagen',tagline:'Multi-collagen peptides with essential co-factors for accelerated results.',desc:'Types I, II, and III hydrolyzed collagen with the co-factors required for your body to use them.',img:IMAGES.c6,specs:[{l:'Formula',v:'Multi-Collagen + Co-factors'},{l:'Collagen Types',v:'I, II & III'},{l:'Absorption',v:'Hydrolysed Peptides'},{l:'Best For',v:'Anti-Aging & Recovery'}]},
+  {cat:'collagen',catLabel:'Collagen',price:58,name:'Youtheory Collagen (Marine)',tagline:'Marine-sourced Type I collagen — up to 1.5× more bioavailable than bovine.',desc:'Derived from wild-caught deep-sea fish with superior molecular structure.',img:IMAGES.c7,specs:[{l:'Source',v:'Wild-Caught Fish'},{l:'Type',v:'Type I'},{l:'Bioavailability',v:'1.5× vs Bovine'},{l:'Best For',v:'Skin & Hair'}]},
+  {cat:'collagen',catLabel:'Collagen',price:49,name:'Youtheory Collagen Beauty',tagline:'Premium collagen beauty blend with biotin, Vitamin C, and hyaluronic acid.',desc:'5,000mg of collagen peptides per serving alongside biotin, Vitamin C, and hyaluronic acid.',img:IMAGES.c8,specs:[{l:'Added Nutrients',v:'Biotin + Vit C + HA'},{l:'Form',v:'Powder / Capsules'},{l:'Collagen/Serving',v:'5,000 mg'},{l:'Best For',v:'Beauty & Wellness'}]},
+  {cat:'sports',catLabel:'Sports',price:38,name:'C4 Pre Workout',tagline:"America's #1 pre-workout — explosive energy, sharp focus, every session.",desc:'Formulated with caffeine, beta-alanine, and creatine nitrate for enhanced pump and power output.',img:IMAGES.s1,specs:[{l:'Key Ingredients',v:'Caffeine, Beta-Alanine, Creatine Nitrate'},{l:'Caffeine',v:'150–200 mg'},{l:'Form',v:'Powder'},{l:'Flavours',v:'Multiple'}]},
+  {cat:'sports',catLabel:'Sports',price:12,name:'ISO100 2.3KG',tagline:'Hydrolysed whey isolate — the fastest, leanest protein available.',desc:'ISO100 by Dymatize provides 25g of pure, fast-acting protein in the leanest possible format.',img:IMAGES.s2,specs:[{l:'Protein Type',v:'Hydrolysed Whey Isolate'},{l:'Protein/Serving',v:'~25 g'},{l:'Fat',v:'<1 g per serving'},{l:'Size',v:'2.3 kg'}]},
+  {cat:'sports',catLabel:'Sports',price:95,name:'Serious Mass',tagline:'Maximum calories. Maximum protein. Maximum growth.',desc:'Over 1,250 calories, 50g of blended protein, and over 250g of complex carbohydrates per serving.',img:IMAGES.s3,specs:[{l:'Calories/Serving',v:'1,250+ kcal'},{l:'Protein/Serving',v:'50 g'},{l:'Carbs/Serving',v:'250 g'},{l:'Size',v:'5.4 kg'}]},
+  {cat:'sports',catLabel:'Sports',price:28,name:'Creatine 300G',tagline:'Pure creatine monohydrate — the most researched performance supplement on earth.',desc:'Pharmaceutical-grade pure creatine monohydrate — no fillers, no additives.',img:IMAGES.s4,specs:[{l:'Type',v:'Creatine Monohydrate'},{l:'Serving',v:'5 g'},{l:'Size',v:'300 g'},{l:'Purity',v:'Pharmaceutical Grade'}]},
+  {cat:'sports',catLabel:'Sports',price:25,name:'Creatine Monohydrate',tagline:'Clinically proven strength and power gains — no loading phase required.',desc:'Pharmaceutical-grade creatine monohydrate delivering the full clinical dose.',img:IMAGES.s5,specs:[{l:'Form',v:'Monohydrate Powder'},{l:'Serving',v:'5 g'},{l:'Research',v:'500+ clinical studies'},{l:'Best For',v:'Strength & Size'}]},
+  {cat:'sports',catLabel:'Sports',price:30,name:'Micronized Creatine',tagline:'Twenty times finer. Dramatically faster to dissolve and absorb.',desc:'Particle size reduced to 1/20th of standard creatine — dissolves completely and instantly.',img:IMAGES.s6,specs:[{l:'Type',v:'Micronised Monohydrate'},{l:'Particle Size',v:'20× Finer'},{l:'Serving',v:'5 g'},{l:'Solubility',v:'Superior'}]},
+  {cat:'sports',catLabel:'Sports',price:22,name:'L-Arginine 500MG',tagline:'The nitric oxide precursor that drives blood flow, pumps, and endurance.',desc:'Primary dietary amino acid your body uses to produce nitric oxide during exercise.',img:IMAGES.s7,specs:[{l:'Dose',v:'500 mg per capsule'},{l:'Form',v:'Capsules'},{l:'Function',v:'Nitric Oxide Precursor'},{l:'Best For',v:'Pumps & Endurance'}]},
+  {cat:'sports',catLabel:'Sports',price:32,name:'L-Arginine 1000MG',tagline:'Double-strength nitric oxide support — built for serious performance demands.',desc:'Full gram of pharmaceutical-grade L-Arginine for maximum vasodilation.',img:IMAGES.s8,specs:[{l:'Dose',v:'1,000 mg per capsule'},{l:'Form',v:'Capsules'},{l:'Function',v:'Nitric Oxide Precursor'},{l:'Best For',v:'Serious Athletes'}]},
+  {cat:'sports',catLabel:'Sports',price:75,name:'Whey Protein Gold Standard',tagline:"The world's best-selling whey protein — trusted by athletes in over 90 countries.",desc:'24g of protein from whey isolate and concentrate, with 5.5g of naturally occurring BCAAs.',img:IMAGES.s9,specs:[{l:'Protein/Serving',v:'24 g'},{l:'Type',v:'Whey Isolate + Concentrate'},{l:'BCAA/Serving',v:'5.5 g'},{l:'Best For',v:'Muscle Building & Recovery'}]},
+  {cat:'sports',catLabel:'Sports',price:35,name:'BCAA 2:1:1',tagline:'Essential amino acids in the clinically validated ratio — fuel recovery, fight fatigue.',desc:'7g of BCAAs per serving to combat muscle breakdown and reduce soreness.',img:IMAGES.s10,specs:[{l:'Ratio',v:'2:1:1 (L:I:V)'},{l:'BCAA/Serving',v:'7 g'},{l:'Form',v:'Powder'},{l:'Best For',v:'Recovery & Endurance'}]},
+  {cat:'sports',catLabel:'Sports',price:88,name:'Hyperbolic Mass',tagline:'Advanced mass gainer engineered for athletes who train beyond ordinary limits.',desc:'Sophisticated blend of fast and slow-digesting proteins with complex carbohydrates, creatine, and glutamine.',img:IMAGES.s11,specs:[{l:'Protein Blend',v:'Fast + Slow Digesting'},{l:'Carbohydrates',v:'Complex Matrix'},{l:'Added Nutrients',v:'Creatine + Glutamine'},{l:'Best For',v:'Mass Gain & Recovery'}]},
+  {cat:'sports',catLabel:'Sports',price:42,name:'Pre-Workout Extreme',tagline:'Maximum-strength pre-workout — no limits, no ceiling, no compromise.',desc:'300mg caffeine, 6g citrulline malate, 3.2g beta-alanine, and a nootropic complex.',img:IMAGES.s12,specs:[{l:'Caffeine',v:'300 mg'},{l:'Citrulline Malate',v:'6 g'},{l:'Beta-Alanine',v:'3.2 g'},{l:'Best For',v:'Elite Performance'}]},
+  {cat:'sports',catLabel:'Sports',price:90,name:'Mass Gainer 5KG',tagline:'Calorie-dense. Protein-rich. Everything your body needs to grow.',desc:'700+ calories, 50g blended protein, and 100g complex carbohydrates every serving.',img:IMAGES.s13,specs:[{l:'Calories/Serving',v:'700+ kcal'},{l:'Protein/Serving',v:'50 g'},{l:'Carbs/Serving',v:'100 g'},{l:'Size',v:'5 kg'}]},
+  {cat:'vitamins',catLabel:'Vitamins',price:18,name:'Vitamin C',tagline:"Your body's front-line defence — immune protection and antioxidant power, daily.",desc:'High-dose 1,000mg tablet maintaining plasma Vitamin C at optimal levels.',img:IMAGES.v1,specs:[{l:'Dose',v:'1,000 mg'},{l:'Form',v:'Tablets'},{l:'Function',v:'Antioxidant + Immune'},{l:'Absorption',v:'High Bioavailability'}]},
+  {cat:'vitamins',catLabel:'Vitamins',price:24,name:'Vitamin D3 + K2',tagline:'The essential sunshine duo — stronger bones, better immunity, healthier heart.',desc:'D3 increases calcium absorption; K2 MK-7 directs calcium to bones.',img:IMAGES.v2,specs:[{l:'D3 Dose',v:'5,000 IU'},{l:'K2 Form',v:'MK-7 (Most Active)'},{l:'Carrier',v:'MCT Oil for Absorption'},{l:'Best For',v:'Bones & Immunity'}]},
+  {cat:'vitamins',catLabel:'Vitamins',price:20,name:'Vitamin B-12',tagline:'Mental clarity, sustained energy, and nervous system health — all from one nutrient.',desc:'Methylcobalamin, the active body-ready form of B12, delivered sublingually.',img:IMAGES.v3,specs:[{l:'Form',v:'Methylcobalamin'},{l:'Dose',v:'1,000–2,500 mcg'},{l:'Delivery',v:'Sublingual or Tablet'},{l:'Best For',v:'Energy & Brain Health'}]},
+  {cat:'vitamins',catLabel:'Vitamins',price:16,name:'Vitamin B-1 (Thiamine)',tagline:'The metabolic catalyst — convert carbohydrates into clean, lasting energy.',desc:'Essential co-enzyme at the gateway of carbohydrate metabolism.',img:IMAGES.v4,specs:[{l:'Nutrient',v:'Thiamine (B1)'},{l:'Form',v:'Tablets'},{l:'Function',v:'Energy Metabolism'},{l:'Best For',v:'Energy & Nerve Health'}]},
+  {cat:'vitamins',catLabel:'Vitamins',price:20,name:'Vitamin B-Complex',tagline:'All eight B-vitamins in one formula — complete metabolic and neurological support.',desc:'All eight essential B-vitamins at meaningful therapeutic levels.',img:IMAGES.v5,specs:[{l:'Includes',v:'B1, B2, B3, B5, B6, B7, B9, B12'},{l:'Form',v:'Tablets'},{l:'Best For',v:'Energy & Metabolism'},{l:'Dose',v:'Once Daily'}]},
+  {cat:'vitamins',catLabel:'Vitamins',price:19,name:'Vitamin E 200IU',tagline:"Nature's most powerful fat-soluble antioxidant — protect every cell in your body.",desc:'d-alpha-tocopherol, the natural form of Vitamin E with superior bioavailability.',img:IMAGES.v6,specs:[{l:'Form',v:'d-alpha-Tocopherol (Natural)'},{l:'Dose',v:'200 IU'},{l:'Solubility',v:'Fat-Soluble'},{l:'Best For',v:'Antioxidant & Skin'}]},
+  {cat:'vitamins',catLabel:'Vitamins',price:5,name:'Vitamin A',tagline:'Vision, immunity, and cellular renewal — powered by the original growth vitamin.',desc:'Retinyl palmitate — stable and highly bioavailable pre-formed Vitamin A.',img:IMAGES.v7,specs:[{l:'Form',v:'Retinyl Palmitate'},{l:'Dose',v:'10,000 IU'},{l:'Solubility',v:'Fat-Soluble'},{l:'Best For',v:'Vision & Immune Health'}]},
+  {cat:'vitamins',catLabel:'Vitamins',price:26,name:'Vitamin K2 (MK-7)',tagline:'Direct calcium to bones, not arteries — protect both skeletal and cardiovascular health.',desc:'MK-7 form with 72-hour half-life providing sustained activation throughout the day.',img:IMAGES.v8,specs:[{l:'Form',v:'MK-7 (Menaquinone-7)'},{l:'Dose',v:'100–200 mcg'},{l:'Half-Life',v:'72 hours'},{l:'Best For',v:'Bone & Cardiovascular Health'}]},
+  {cat:'vitamins',catLabel:'Vitamins',price:15,name:'Vitamin D3 1000IU',tagline:'The foundational immunity and bone vitamin — 1,000IU for daily maintenance.',desc:'Cholecalciferol in an oil-based softgel for optimal absorption.',img:IMAGES.v9,specs:[{l:'Dose',v:'1,000 IU'},{l:'Form',v:'Softgels (Oil-Based)'},{l:'Function',v:'Immune, Mood, Bones'},{l:'Best For',v:'Daily Maintenance'}]},
+  {cat:'vitamins',catLabel:'Vitamins',price:19,name:'Vitamin B3 (Niacin)',tagline:'Cellular energy, cholesterol balance, and DNA repair — niacin at its most effective.',desc:'Flush-free inositol hexanicotinate delivering cardiovascular benefits without skin flushing.',img:IMAGES.v10,specs:[{l:'Form',v:'Inositol Hexanicotinate'},{l:'Dose',v:'500 mg'},{l:'Flush',v:'Flush-Free Formula'},{l:'Best For',v:'Energy & Cholesterol'}]},
+  {cat:'vitamins',catLabel:'Vitamins',price:16,name:'Vitamin B-2 (Riboflavin)',tagline:'Essential for energy metabolism, antioxidant recycling, and cellular respiration.',desc:'Critical for FAD and FMN coenzymes in the electron transport chain.',img:IMAGES.v11,specs:[{l:'Nutrient',v:'Riboflavin (B2)'},{l:'Form',v:'Tablets'},{l:'Function',v:'Energy + Antioxidant Recycling'},{l:'Best For',v:'Energy & Cellular Health'}]},
+  {cat:'vitamins',catLabel:'Vitamins',price:5,name:'Vitamin B-6 (Pyridoxine)',tagline:'Neurotransmitter synthesis, hormone regulation, and immune function in one nutrient.',desc:'Co-factor for serotonin, dopamine, GABA, and norepinephrine synthesis.',img:IMAGES.v12,specs:[{l:'Form',v:'Pyridoxine HCl'},{l:'Function',v:'Neurotransmitters + Immunity'},{l:'Best For',v:'Mood, Brain & Heart Health'},{l:'Dose',v:'Clinically Meaningful'}]},
+  {cat:'vitamins',catLabel:'Vitamins',price:20,name:'Vitamin D3 2000IU',tagline:'Optimal daily D3 dose — for immune defence, mood, and bone strength year-round.',desc:'2,000IU sustaining optimal 40–60 ng/mL levels in an oil-based softgel.',img:IMAGES.v13,specs:[{l:'Dose',v:'2,000 IU'},{l:'Form',v:'Softgels'},{l:'Function',v:'Immune, Mood, Bones'},{l:'Best For',v:'Everyday Maintenance'}]},
+  {cat:'vitamins',catLabel:'Vitamins',price:32,name:'Vitamin D3 + K2 Advanced',tagline:'High-potency D3 with K2 — for those who need more than everyday maintenance.',desc:'High-dose D3 paired with K2 MK-7 in a lipid base for maximum absorption.',img:IMAGES.v14,specs:[{l:'D3 Dose',v:'High Potency'},{l:'K2 Form',v:'MK-7'},{l:'Absorption',v:'Lipid-Based Delivery'},{l:'Best For',v:'Deficiency Correction'}]},
+  {cat:'vitamins',catLabel:'Vitamins',price:18,name:'Vitamin K',tagline:'Bone mineralisation and blood coagulation — the essential fat-soluble foundation.',desc:'Both K1 for blood coagulation and K2 for calcium metabolism in one formula.',img:IMAGES.v15,specs:[{l:'Form',v:'Vitamin K (K1 + K2)'},{l:'Solubility',v:'Fat-Soluble'},{l:'Function',v:'Bone + Blood Coagulation'},{l:'Best For',v:'Bone & Cardiovascular Health'}]},
+  {cat:'vitamins',catLabel:'Vitamins',price:23,name:'Niacin (Vitamin B3) High-Dose',tagline:'Therapeutic-strength niacin for serious cardiovascular and metabolic health goals.',desc:'High-potency niacin for HDL support, NAD+ biosynthesis, and DNA repair.',img:IMAGES.v16,specs:[{l:'Dose',v:'High-Potency'},{l:'Form',v:'Extended Release Tablets'},{l:'Function',v:'Cholesterol + NAD+ Synthesis'},{l:'Best For',v:'Cardiovascular & Metabolic Health'}]},
+  {cat:'minerals',catLabel:'Minerals',price:16,name:'Zinc 50MG',tagline:'Over 300 enzymatic reactions depend on zinc — make sure yours are running at full capacity.',desc:'50mg per serving to restore hormonal and immune function.',img:IMAGES.m1,specs:[{l:'Dose',v:'50 mg per serving'},{l:'Form',v:'Zinc Gluconate/Citrate'},{l:'Bioavailability',v:'High'},{l:'Best For',v:'Immunity & Hormones'}]},
+  {cat:'minerals',catLabel:'Minerals',price:28,name:'Calcium Magnesium Zinc D3',tagline:'Four essential nutrients, one comprehensive formula for bones, muscles, and immunity.',desc:'Calcium, magnesium, zinc, and D3 for bone protection and metabolic function.',img:IMAGES.m2,specs:[{l:'Key Minerals',v:'Ca + Mg + Zn'},{l:'Added Vitamin',v:'D3 for Ca Absorption'},{l:'Form',v:'Tablets'},{l:'Best For',v:'Bone & Muscle Health'}]},
+  {cat:'minerals',catLabel:'Minerals',price:18,name:'Iron 65MG',tagline:'Correct deficiency, carry more oxygen, and train at the intensity you deserve.',desc:'65mg elemental iron as ferrous bisglycinate for confirmed deficiency.',img:IMAGES.m3,specs:[{l:'Dose',v:'65 mg Elemental Iron'},{l:'Form',v:'Ferrous Bisglycinate'},{l:'Best Absorbed With',v:'Vitamin C'},{l:'Best For',v:'Anaemia & Endurance'}]},
+  {cat:'minerals',catLabel:'Minerals',price:22,name:'Magnesium',tagline:'Over 300 biochemical processes require magnesium — are you getting enough?',desc:'Magnesium citrate supporting sleep, muscle recovery, and energy production.',img:IMAGES.m4,specs:[{l:'Form',v:'Magnesium Citrate'},{l:'Dose',v:'250–500 mg'},{l:'Key Benefits',v:'Sleep, Muscle, Energy'},{l:'Best For',v:'Recovery & Sleep'}]},
+  {cat:'minerals',catLabel:'Minerals',price:28,name:'Magnesium Glycinate',tagline:'The gentlest, most absorbable magnesium — maximum benefit, zero digestive upset.',desc:'Chelated glycinate absorbed via dedicated amino acid transport pathway.',img:IMAGES.m5,specs:[{l:'Form',v:'Magnesium Glycinate (Chelated)'},{l:'Bioavailability',v:'Superior vs. Oxide'},{l:'GI Tolerance',v:'Excellent'},{l:'Best For',v:'Sleep & Anxiety'}]},
+  {cat:'minerals',catLabel:'Minerals',price:34,name:'Magnesium Glycinate + BioPerine',tagline:'Chelated magnesium supercharged with BioPerine for an additional 20% absorption boost.',desc:'BioPerine increases magnesium glycinate bioavailability by approximately 20%.',img:IMAGES.m6,specs:[{l:'Formula',v:'Glycinate + BioPerine'},{l:'BioPerine',v:'5 mg Piperine Extract'},{l:'Absorption Boost',v:'+20% vs. Glycinate Alone'},{l:'Best For',v:'Advanced Supplementers'}]},
+  {cat:'minerals',catLabel:'Minerals',price:20,name:'Calcium Citrate',tagline:'The most bioavailable form of calcium — no food required, no digestive compromise.',desc:'Calcium citrate absorbed equally well with or without food.',img:IMAGES.m7,specs:[{l:'Form',v:'Calcium Citrate'},{l:'Dose',v:'500 mg Elemental Calcium'},{l:'Absorption',v:'No Food Required'},{l:'Best For',v:'Bone Density'}]},
+  {cat:'minerals',catLabel:'Minerals',price:5,name:'Selenium 200MCG',tagline:'The master antioxidant mineral — thyroid protection and glutathione activation.',desc:'Selenium methionine supporting thyroid T4→T3 conversion and immune function.',img:IMAGES.m8,specs:[{l:'Dose',v:'200 mcg'},{l:'Form',v:'Selenium Methionine'},{l:'Function',v:'Antioxidant + Thyroid'},{l:'Best For',v:'Thyroid & Immune Health'}]},
+  {cat:'minerals',catLabel:'Minerals',price:5,name:'Potassium 595MG',tagline:'The essential electrolyte for heart rhythm, blood pressure, and muscular function.',desc:'Potassium gluconate supporting every heartbeat and muscle contraction.',img:IMAGES.m9,specs:[{l:'Dose',v:'595 mg per serving'},{l:'Form',v:'Potassium Gluconate'},{l:'Function',v:'Electrolyte & Blood Pressure'},{l:'Best For',v:'Heart & Muscle Function'}]},
+  {cat:'minerals',catLabel:'Minerals',price:14,name:'Iron 27MG',tagline:'Gentle daily iron supplementation — maintain optimal haemoglobin without excess.',desc:'27mg ferrous bisglycinate — gentle on digestion, supporting haemoglobin.',img:IMAGES.m10,specs:[{l:'Dose',v:'27 mg Elemental Iron'},{l:'Form',v:'Ferrous Bisglycinate'},{l:'Tolerance',v:'Gentle on Digestion'},{l:'Best For',v:'Daily Iron Maintenance'}]},
+  {cat:'minerals',catLabel:'Minerals',price:24,name:'Calcium Magnesium Zinc',tagline:'Three critical minerals, one foundational formula for structural and metabolic health.',desc:'Calcium, magnesium, and zinc in absorption-optimised ratios.',img:IMAGES.m11,specs:[{l:'Formula',v:'Calcium + Magnesium + Zinc'},{l:'Balance',v:'Absorption-Optimised Ratios'},{l:'Form',v:'Tablets'},{l:'Best For',v:'Bone & Metabolic Health'}]},
+  {cat:'minerals',catLabel:'Minerals',price:30,name:'Calcium Magnesium Zinc + D3',tagline:'The complete bone and immunity mineral stack — four essential nutrients, one formula.',desc:'Vitamin D3 added to Cal-Mag-Zinc driving calcium directly into bone.',img:IMAGES.m12,specs:[{l:'Formula',v:'Calcium + Magnesium + Zinc + D3'},{l:'D3 Dose',v:'Bone-Supporting Level'},{l:'Form',v:'Tablets'},{l:'Best For',v:'Complete Bone & Immune Health'}]},
+];
+
+// ══════════════════════════════════════════════════
+// CART
+// ══════════════════════════════════════════════════
+function loadCart(){ try{ return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch(e){ return []; } }
+function saveCart(c){ localStorage.setItem(CART_KEY, JSON.stringify(c)); }
+let cart = loadCart();
+function getCartTotalItems(){ return cart.reduce((s,i) => s + i.qty, 0); }
+function getCartSubtotal(){ return cart.reduce((s,i) => s + i.price * i.qty, 0); }
+function updateCartBadge(){
+  const badge = document.getElementById('cartBadge');
+  const mBadge = document.getElementById('mobileCartCount');
+  if(!badge) return;
+  const total = getCartTotalItems();
+  badge.textContent = total;
+  if(total > 0){ badge.classList.add('visible'); badge.classList.remove('pop'); void badge.offsetWidth; badge.classList.add('pop'); if(mBadge) mBadge.textContent = `(${total})`; }
+  else { badge.classList.remove('visible'); if(mBadge) mBadge.textContent = ''; }
+}
+function addToCart(p, globalIdx, btnEl){
+  const id = 'p' + globalIdx;
+  const existing = cart.find(i => i.id === id);
+  if(existing){ existing.qty++; } else { cart.push({id, name:p.name, price:p.price, img:p.img, cat:p.cat, catLabel:p.catLabel, qty:1}); }
+  saveCart(cart); updateCartBadge();
+  if(btnEl){ btnEl.classList.add('added'); const orig = btnEl.innerHTML; btnEl.innerHTML = '✓ Added!'; setTimeout(() => { btnEl.classList.remove('added'); btnEl.innerHTML = orig; }, 1400); }
+  showToast(`"${p.name}" added to cart`);
+}
+function removeFromCart(id){ cart = cart.filter(i => i.id !== id); saveCart(cart); updateCartBadge(); renderCartBody(); }
+function changeQty(id, delta){ const item = cart.find(i => i.id === id); if(!item) return; item.qty += delta; if(item.qty < 1){ removeFromCart(id); return; } saveCart(cart); updateCartBadge(); renderCartBody(); }
+
+let cartConfirmOpen = false;
+function toggleCartConfirm(){
+  cartConfirmOpen = !cartConfirmOpen;
+  document.getElementById('cartConfirmToggle').classList.toggle('open', cartConfirmOpen);
+  document.getElementById('cartConfirmExpanded').classList.toggle('open', cartConfirmOpen);
+}
+function generateCartQRs(total){
+  const zW = document.getElementById('cartQrZaad'), eW = document.getElementById('cartQrEdahab');
+  if(!zW || !eW) return;
+  zW.innerHTML = ''; eW.innerHTML = '';
+  document.getElementById('cartQrZaadLabel').textContent = ussdDisplay('zaad', total);
+  document.getElementById('cartQrEdahabLabel').textContent = ussdDisplay('edahab', total);
+  try{ new QRCode(zW,{text:ussdLink('zaad',total),width:80,height:80,colorDark:'#000',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.M}); }catch(e){}
+  try{ new QRCode(eW,{text:ussdLink('edahab',total),width:80,height:80,colorDark:'#000',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.M}); }catch(e){}
+}
+function cartPayViaUssd(method){ const sub=getCartSubtotal(); const total=sub>=39?sub:sub+5; window.location.href=ussdLink(method,total); setTimeout(()=>{ cartConfirmOpen=false; toggleCartConfirm(); const m=document.getElementById('cartCfMethod'); if(m) m.value=method; },600); }
+function submitCartOrder(){
+  const phone=document.getElementById('cartCfPhone').value.trim();
+  const txn=document.getElementById('cartCfTxn').value.trim();
+  const method=document.getElementById('cartCfMethod').value;
+  if(!phone){showToast('Please enter your phone number');return;}
+  if(!txn){showToast('Please enter your transaction ID');return;}
+  if(!method){showToast('Please select a payment method');return;}
+  if(cart.length===0) return;
+  const sub=getCartSubtotal(); const dlv=sub>=39; const total=dlv?sub:sub+5;
+  const mLabel=method==='zaad'?'💚 Zaad':'🟠 eDahab';
+  const lines=cart.map(i=>`• ${i.name} × ${i.qty} — ${fmtPrice(i.price*i.qty)}`).join('\n');
+  const msg=['Hello Fitsom! I have completed payment for my cart.','','📦 *Order Summary:*',lines,'',`Subtotal: ${fmtPrice(sub)}`,dlv?'Delivery: Free 🚚':'Delivery: $5.00',`Total: ${fmtPrice(total)}`,'',`💳 *Payment Method:* ${mLabel}`,`🔖 *Transaction ID:* ${txn}`,`📱 *Phone:* ${phone}`,'','Please confirm. Thank you!'].join('\n');
+  ['cartCfPhone','cartCfTxn'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  const mEl=document.getElementById('cartCfMethod'); if(mEl) mEl.value='';
+  cartConfirmOpen=true; toggleCartConfirm();
+  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`,'_blank');
+  showToast('Payment confirmed! Opening WhatsApp…');
+}
+function renderCartBody(){
+  const body=document.getElementById('cartBody'); const footer=document.getElementById('cartFooter'); const label=document.getElementById('cartItemCountLabel');
+  if(!body) return;
+  const totalItems=getCartTotalItems(); const sub=getCartSubtotal();
+  if(label) label.textContent=totalItems>0?`(${totalItems} item${totalItems!==1?'s':''})`:'';
+  if(cart.length===0){
+    footer.style.display='none';
+    body.innerHTML=`<div class="cart-empty"><div class="cart-empty-icon">🛒</div><h3>Your cart is empty</h3><p>Browse our supplement collection and add items to get started.</p></div>`;
+    return;
+  }
+  footer.style.display='block';
+  const dlv=sub>=39; const total=dlv?sub:sub+5;
+  document.getElementById('cartSubtotal').textContent=fmtPrice(sub);
+  document.getElementById('cartDelivery').innerHTML=dlv?'<span style="color:var(--green);font-weight:700;">Free 🚚</span>':'$5.00';
+  document.getElementById('cartTotal').textContent=fmtPrice(total);
+  body.innerHTML=cart.map(item=>`
+    <div class="cart-item">
+      <div class="cart-item-img"><img src="${item.img}" alt="${item.name}" onerror="this.src='https://placehold.co/68x68/f5f5f0/aaa?text=+'"></div>
+      <div class="cart-item-info">
+        <div class="cart-item-cat">${item.catLabel||item.cat}</div>
+        <div class="cart-item-name" title="${item.name}">${item.name}</div>
+        <div class="cart-item-price">${fmtPrice(item.price)}</div>
+        <div class="cart-item-subtotal">Subtotal: ${fmtPrice(item.price*item.qty)}</div>
+        <div class="cart-item-controls">
+          <button class="qty-btn" onclick="changeQty('${item.id}',-1)">−</button>
+          <span class="qty-display">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty('${item.id}',1)">+</button>
+          <button class="cart-remove-btn" onclick="removeFromCart('${item.id}')">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+            Remove
+          </button>
+        </div>
+      </div>
+    </div>`).join('');
+  setTimeout(()=>generateCartQRs(total),80);
+}
+function openCartDrawer(){ cartConfirmOpen=false; document.getElementById('cartConfirmToggle').classList.remove('open'); document.getElementById('cartConfirmExpanded').classList.remove('open'); renderCartBody(); document.getElementById('cartOverlay').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeCartDrawer(){ document.getElementById('cartOverlay').classList.remove('open'); document.body.style.overflow=''; }
+function handleCartOverlayClick(e){ if(e.target===document.getElementById('cartOverlay')) closeCartDrawer(); }
+function cartCheckoutViaWA(){ if(cart.length===0) return; const lines=cart.map(i=>`• ${i.name} × ${i.qty} — ${fmtPrice(i.price*i.qty)}`).join('\n'); const sub=getCartSubtotal(); const total=sub>=39?sub:sub+5; const msg=['Hello Fitsom! I would like to order the following:','',lines,'',`Subtotal: ${fmtPrice(sub)}`,sub>=39?'Delivery: Free 🚚':'Delivery: $5.00',`Total: ${fmtPrice(total)}`,'','Please confirm my order. Thank you!'].join('\n'); window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`,'_blank'); }
+
+// ══════════════════════════════════════════════════
+// HERO
+// ══════════════════════════════════════════════════
+let heroIndex=0, heroTimer=null;
+function heroSlide(dir){ heroIndex=(heroIndex+dir+3)%3; goToSlide(heroIndex); }
+function goToSlide(idx){ heroIndex=idx; document.getElementById('heroSlides').style.transform=`translateX(-${idx*100}%)`; document.querySelectorAll('.hero-dot').forEach((d,i)=>d.classList.toggle('active',i===idx)); }
+function startHeroTimer(){ stopHeroTimer(); heroTimer=setInterval(()=>heroSlide(1),5000); }
+function stopHeroTimer(){ if(heroTimer) clearInterval(heroTimer); }
+document.querySelector('.hero-carousel').addEventListener('mouseenter',stopHeroTimer);
+document.querySelector('.hero-carousel').addEventListener('mouseleave',startHeroTimer);
+startHeroTimer();
+
+// ══════════════════════════════════════════════════
+// PRODUCT CARDS
+// ══════════════════════════════════════════════════
+const ratings=[4.8,4.7,4.9,4.6,4.8,4.7,4.9,4.8,4.7,4.9,4.6,4.8,4.7,4.9,4.8,4.7,4.6,4.8,4.9,4.7,4.8,4.6,4.9,4.7,4.8,4.7,4.6,4.9,4.8,4.7,4.8,4.9,4.7,4.8,4.6,4.7,4.8,4.9,4.7,4.8,4.6,4.9,4.7,4.8,4.7,4.9,4.6,4.8,4.7];
+const reviewCounts=[142,89,203,67,156,112,88,134,177,95,141,108,72,199,124,91,166,83,218,101,149,76,187,113,95,128,162,88,134,107,72,215,98,155,111,84,173,92,139,104,69,201,116,87,148,96,167,129,76];
+let favorites=new Set(), currentView='home', currentCat='all', currentDetailProduct=null, currentDetailData=[], currentDetailGlobalIdx=null, modalProduct=null, homeFilter='all', homeProducts=[...products], allPageProducts=[...products], lastScrollY=0, currentPage=1;
+
+function buildCard(p,idx,dataKey,globalIdx){
+  const isFav=favorites.has(globalIdx); const isDiscount=DISCOUNT_PRODUCTS.includes(globalIdx); const isBest=BESTSELLER_PRODUCTS.includes(globalIdx); const isNew=globalIdx>=30;
+  const rating=ratings[globalIdx]||4.7; const reviewCount=reviewCounts[globalIdx]||95; const oldPrice=isDiscount?Math.round(p.price*1.2):null;
+  const stars=Math.round(rating); let starsHTML=''; for(let i=1;i<=5;i++) starsHTML+=`<span class="star${i>stars?' empty':''}" style="font-size:0.75rem">★</span>`;
+  return `<div class="pcard" onclick="openProduct(window['${dataKey}'],${idx},${globalIdx})">
+    <div class="pcard-img">
+      <img src="${p.img}" loading="lazy" alt="${p.name}" onerror="this.src='https://placehold.co/400x200/f5f5f0/aaa?text=Supplement'">
+      <div class="pcard-badges">${isDiscount?'<span class="badge-pill badge-sale">Discount</span>':''}${isBest&&!isDiscount?'<span class="badge-pill badge-best">⭐ Best Seller</span>':''}${isNew&&!isDiscount&&!isBest?'<span class="badge-pill badge-new">New</span>':''}</div>
+      <div class="fav-btn${isFav?' active':''}" onclick="toggleFav(event,${globalIdx})">${isFav?'❤️':'🤍'}</div>
+    </div>
+    <div class="pcard-body">
+      <div class="pcard-cat-tag">${p.catLabel}</div>
+      <div class="pcard-name">${p.name}</div>
+      <div class="pcard-tagline">${p.tagline}</div>
+      <div class="pcard-stars"><div class="stars">${starsHTML}</div><span class="review-count">${rating} (${reviewCount})</span></div>
+      <div class="pcard-pricing"><div><span class="pcard-price">${fmtPrice(p.price)}</span>${isDiscount?`<span class="pcard-price-old">$${oldPrice}</span><span class="pcard-save">Save ${Math.round((1-p.price/oldPrice)*100)}%</span>`:''}</div></div>
+      <div class="pcard-actions">
+        <button class="order-btn" onclick="event.stopPropagation();openProduct(window['${dataKey}'],${idx},${globalIdx})">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+          Order
+        </button>
+        <button class="atc-btn" onclick="event.stopPropagation();addToCart(window['${dataKey}'][${idx}],${globalIdx},this)">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Add to Cart
+        </button>
+      </div>
+      ${p.price>=39?'<div class="delivery-note">🚚 Free delivery on this order!</div>':''}
+    </div>
+  </div>`;
+}
+
+function getFiltered(cat){ if(cat==='all') return products; if(cat==='discount') return products.filter((_,i)=>DISCOUNT_PRODUCTS.includes(i)); if(cat==='bestsellers') return products.filter((_,i)=>BESTSELLER_PRODUCTS.includes(i)); return products.filter(p=>p.cat===cat); }
+function renderGrid(containerId,list,globalIdxFn){ const el=document.getElementById(containerId); if(!el) return; const key='gdata_'+containerId; window[key]=list; el.innerHTML=list.map((p,i)=>buildCard(p,i,key,globalIdxFn?globalIdxFn(i):products.indexOf(p))).join(''); }
+function renderHomePage(page){ currentPage=page; const start=(page-1)*PRODUCTS_PER_PAGE; const pageItems=homeProducts.slice(start,start+PRODUCTS_PER_PAGE); const key='gdata_homeGrid'; window[key]=pageItems; const dEl=document.getElementById('homeGrid'); const mEl=document.getElementById('homeGridMobile'); if(dEl) dEl.innerHTML=pageItems.map((p,i)=>buildCard(p,i,key,products.indexOf(p))).join(''); if(mEl) mEl.innerHTML=pageItems.map((p,i)=>buildCard(p,i,key,products.indexOf(p))).join(''); renderPagination(); }
+function renderPagination(){ const total=Math.ceil(homeProducts.length/PRODUCTS_PER_PAGE); const el=document.getElementById('bsPagination'); if(!el||total<=1){if(el)el.innerHTML='';return;} const maxV=5; let start=Math.max(1,currentPage-Math.floor(maxV/2)); let end=Math.min(total,start+maxV-1); if(end-start<maxV-1)start=Math.max(1,end-maxV+1); let html=''; if(start>1)html+=`<button class="bs-page-btn" onclick="renderHomePage(1)">1</button>${start>2?'<span style="color:var(--muted);padding:0 4px;">…</span>':''}`; for(let i=start;i<=end;i++)html+=`<button class="bs-page-btn${i===currentPage?' active':''}" onclick="renderHomePage(${i})">${i}</button>`; if(end<total)html+=`${end<total-1?'<span style="color:var(--muted);padding:0 4px;">…</span>':''}<button class="bs-page-btn" onclick="renderHomePage(${total})">${total}</button>`; el.innerHTML=html; }
+function setHomeFilter(cat,btn){ homeFilter=cat; currentPage=1; document.querySelectorAll('.toolbar-tab').forEach(t=>t.classList.remove('active')); btn.classList.add('active'); homeProducts=getFiltered(cat); const count=document.getElementById('homeResultsCount'); if(count)count.textContent=`${homeProducts.length} products`; renderHomePage(1); }
+function sortHomeProducts(val){ let list=[...homeProducts]; if(val==='price-asc')list.sort((a,b)=>a.price-b.price); else if(val==='price-desc')list.sort((a,b)=>b.price-a.price); else if(val==='name-asc')list.sort((a,b)=>a.name.localeCompare(b.name)); homeProducts=list; renderHomePage(1); }
+function sortAllProducts(val){ let list=[...allPageProducts]; if(val==='price-asc')list.sort((a,b)=>a.price-b.price); else if(val==='price-desc')list.sort((a,b)=>b.price-a.price); else if(val==='name-asc')list.sort((a,b)=>a.name.localeCompare(b.name)); renderGrid('allProductsGrid',list,i=>products.indexOf(list[i])); renderGrid('allProductsMobile',list,i=>products.indexOf(list[i])); }
+function filterSidebar(cat,el){ document.querySelectorAll('.sidebar-cat').forEach(c=>c.classList.remove('active')); el.classList.add('active'); homeProducts=getFiltered(cat); currentPage=1; renderHomePage(1); const count=document.getElementById('homeResultsCount'); if(count)count.textContent=`${homeProducts.length} products`; }
+function applyPriceFilter(){ const min=parseFloat(document.getElementById('priceMin').value)||0; const max=parseFloat(document.getElementById('priceMax').value)||9999; homeProducts=products.filter(p=>p.price>=min&&p.price<=max); currentPage=1; renderHomePage(1); showToast(`${homeProducts.length} products in $${min}–$${max}`); }
+function toggleFav(e,idx){ e.stopPropagation(); const btn=e.currentTarget; if(favorites.has(idx)){favorites.delete(idx);btn.classList.remove('active');btn.textContent='🤍';showToast('Removed from favorites');} else{favorites.add(idx);btn.classList.add('active');btn.textContent='❤️';showToast('Added to favorites!');} }
+
+// ══════════════════════════════════════════════════
+// PAGE NAVIGATION
+// ══════════════════════════════════════════════════
+function hideAll(){ ['homePage','productsPage','productPage','favsPage','searchPage'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';}); }
+function setActiveNav(id){ document.querySelectorAll('.nav-link').forEach(a=>a.classList.remove('active')); const el=document.getElementById(id); if(el)el.classList.add('active'); }
+function showHome(){ hideAll(); document.getElementById('homePage').style.display='block'; currentView='home'; setActiveNav('navHome'); window.scrollTo(0,0); }
+function showCat(cat){ hideAll(); currentView='products'; currentCat=cat; lastScrollY=window.scrollY; document.getElementById('productsPage').style.display='block'; const titles={all:'All Products',collagen:'Collagen Collection',sports:'Sports Supplements',vitamins:'Vitamins Range',minerals:'Minerals Range',discount:'🔥 Discount Items',bestsellers:'⭐ Best Sellers'}; const subs={all:'Browse our complete catalog of premium supplements',collagen:'Premium collagen for skin, joints & connective tissue',sports:'Performance nutrition for athletes and active individuals',vitamins:'Essential vitamins for daily health and vitality',minerals:'Core minerals including magnesium, zinc, calcium and iron',discount:'Limited time discounts — grab them while they last!',bestsellers:'Our most popular products, loved by customers'}; document.getElementById('productsPageTitle').textContent=titles[cat]||'All Products'; document.getElementById('productsPageSub').textContent=subs[cat]||''; allPageProducts=getFiltered(cat); const cats=[{k:'all',l:'All'},{k:'collagen',l:'Collagen'},{k:'sports',l:'Sports'},{k:'vitamins',l:'Vitamins'},{k:'minerals',l:'Minerals'},{k:'discount',l:'🔥 Discount'},{k:'bestsellers',l:'⭐ Best Sellers'}]; document.getElementById('catFilterTabs').innerHTML=cats.map(c=>`<button class="toolbar-tab ${c.k===cat?'active':''}" onclick="switchAllCat('${c.k}',this)">${c.l}</button>`).join(''); renderGrid('allProductsGrid',allPageProducts,i=>products.indexOf(allPageProducts[i])); renderGrid('allProductsMobile',allPageProducts,i=>products.indexOf(allPageProducts[i])); const navMap={all:'navAll',collagen:'navCol',sports:'navSports',vitamins:'navVit',minerals:'navMin',discount:'navDiscount',bestsellers:'navBest'}; setActiveNav(navMap[cat]||'navAll'); window.scrollTo(0,0); }
+function switchAllCat(cat,btn){ currentCat=cat; document.querySelectorAll('#catFilterTabs .toolbar-tab').forEach(t=>t.classList.remove('active')); btn.classList.add('active'); allPageProducts=getFiltered(cat); renderGrid('allProductsGrid',allPageProducts,i=>products.indexOf(allPageProducts[i])); renderGrid('allProductsMobile',allPageProducts,i=>products.indexOf(allPageProducts[i])); }
+function showFavorites(){ hideAll(); document.getElementById('favsPage').style.display='block'; currentView='favs'; window.scrollTo(0,0); const favList=products.filter((_,i)=>favorites.has(i)); if(favList.length===0){const empty='<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--muted);"><div style="font-size:3rem;margin-bottom:14px;">🤍</div><div style="font-size:0.95rem;font-weight:600;margin-bottom:7px;">No favorites yet</div><div style="font-size:0.83rem;">Tap the heart on any product to save it here.</div></div>'; document.getElementById('favsGrid').innerHTML=empty; document.getElementById('favsGridMobile').innerHTML=empty; return;} renderGrid('favsGrid',favList,i=>products.indexOf(favList[i])); renderGrid('favsGridMobile',favList,i=>products.indexOf(favList[i])); }
+
+// ══════════════════════════════════════════════════
+// SEARCH
+// ══════════════════════════════════════════════════
+function handleSearchInput(val){ const q=val.toLowerCase().trim(); const sugg=document.getElementById('searchSuggestions'); if(!q||q.length<2){sugg.classList.remove('open');return;} const matches=products.filter(p=>p.name.toLowerCase().includes(q)||p.catLabel.toLowerCase().includes(q)||p.tagline.toLowerCase().includes(q)).slice(0,6); if(matches.length===0){sugg.classList.remove('open');return;} sugg.innerHTML=matches.map(p=>{const highlighted=p.name.replace(new RegExp(q,'gi'),m=>`<strong>${m}</strong>`);return `<div class="suggestion-item" onclick="selectSuggestion('${p.name.replace(/'/g,"\\'")}')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><span>${highlighted}</span><span style="font-size:0.68rem;color:var(--muted);margin-left:auto;">${p.catLabel}</span></div>`; }).join(''); sugg.classList.add('open'); }
+function selectSuggestion(name){ document.getElementById('searchInput').value=name; document.getElementById('searchSuggestions').classList.remove('open'); doSearch(); }
+function handleSearchKey(e){ if(e.key==='Enter'){doSearch();document.getElementById('searchSuggestions').classList.remove('open');} if(e.key==='Escape') document.getElementById('searchSuggestions').classList.remove('open'); }
+function doSearch(){ const q=document.getElementById('searchInput').value.toLowerCase().trim(); document.getElementById('searchSuggestions').classList.remove('open'); if(!q) return; const results=products.filter(p=>p.name.toLowerCase().includes(q)||p.catLabel.toLowerCase().includes(q)||p.tagline.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)); hideAll(); currentView='search'; document.getElementById('searchPage').style.display='block'; document.getElementById('searchPageTitle').textContent=`Search: "${document.getElementById('searchInput').value}"`; document.getElementById('searchPageSub').textContent=`${results.length} result${results.length!==1?'s':''} found`; renderGrid('searchGrid',results,i=>products.indexOf(results[i])); renderGrid('searchGridMobile',results,i=>products.indexOf(results[i])); window.scrollTo(0,0); }
+function doMobileSearch(){ const q=document.getElementById('mobileSearchInput').value.trim(); if(!q) return; document.getElementById('searchInput').value=q; closeMobileNav(); doSearch(); }
+document.addEventListener('click',function(e){ if(!document.getElementById('searchWrap').contains(e.target)) document.getElementById('searchSuggestions').classList.remove('open'); });
+
+// ══════════════════════════════════════════════════
+// PRODUCT DETAIL
+// ══════════════════════════════════════════════════
+function openProduct(data,idx,globalIdx){ const p=data[idx]; if(!p) return; currentDetailProduct=p; currentDetailData=data; currentDetailGlobalIdx=globalIdx; lastScrollY=window.scrollY; hideAll(); document.getElementById('productPage').style.display='block'; document.getElementById('dImg').src=p.img; document.getElementById('dImg').onerror=function(){this.src='https://placehold.co/360x360/f5f5f0/aaa?text='+encodeURIComponent(p.name);}; document.getElementById('dCat').textContent=p.catLabel; document.getElementById('dTitle').textContent=p.name; document.getElementById('dTagline').textContent=p.tagline; document.getElementById('dDesc').textContent=p.desc; document.getElementById('dPrice').textContent=fmtPrice(p.price); document.getElementById('dSpecs').innerHTML=(p.specs||[]).map(s=>`<div class="det-spec-tag"><strong>${s.l}:</strong> ${s.v}</div>`).join(''); document.getElementById('tabOverviewText').textContent=p.desc; document.getElementById('tabDetailsContent').innerHTML=(p.specs||[]).map(s=>`<div style="display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);"><span style="font-weight:700;width:130px;flex-shrink:0;color:var(--text);">${s.l}</span><span>${s.v}</span></div>`).join(''); const atcBtn=document.getElementById('detAtcBtn'); atcBtn.classList.remove('added'); atcBtn.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> Add to Cart'; document.getElementById('dZaadBtn').onclick=function(ev){ev.preventDefault();openPaySheet(p,'zaad');}; document.getElementById('dEdahabBtn').onclick=function(ev){ev.preventDefault();openPaySheet(p,'edahab');}; document.getElementById('dWaBtn').href=`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Hello, I'm interested in "+p.name+" — Fitsom Essentials")}`; generateQRs(p); window.scrollTo(0,0); }
+function addDetailProductToCart(){ if(!currentDetailProduct) return; const btn=document.getElementById('detAtcBtn'); addToCart(currentDetailProduct,currentDetailGlobalIdx,btn); btn.classList.add('added'); btn.innerHTML='✓ Added to Cart!'; setTimeout(()=>{btn.classList.remove('added');btn.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> Add to Cart';},1600); }
+function generateQRs(p){ const zW=document.getElementById('dQrZaad'),eW=document.getElementById('dQrEdahab'); zW.innerHTML='';eW.innerHTML=''; document.getElementById('dQrZaadLabel').textContent=ussdDisplay('zaad',p.price); document.getElementById('dQrEdahabLabel').textContent=ussdDisplay('edahab',p.price); try{new QRCode(zW,{text:ussdLink('zaad',p.price),width:100,height:100,colorDark:'#000',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.M});}catch(e){} try{new QRCode(eW,{text:ussdLink('edahab',p.price),width:100,height:100,colorDark:'#000',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.M});}catch(e){} }
+function goBack(){ if(currentView==='products'){showCat(currentCat);setTimeout(()=>window.scrollTo(0,lastScrollY),50);} else if(currentView==='search'){showHome();} else{showHome();setTimeout(()=>window.scrollTo(0,lastScrollY),50);} }
+function switchTab(id,el){ document.querySelectorAll('.det-tab').forEach(t=>t.classList.remove('active')); document.querySelectorAll('.det-tab-content').forEach(c=>c.classList.remove('active')); el.classList.add('active'); document.getElementById('tab-'+id).classList.add('active'); }
+
+// ══════════════════════════════════════════════════
+// PAYMENT
+// ══════════════════════════════════════════════════
+function openPaySheet(p,preMethod){ modalProduct=p; document.getElementById('sheetImg').src=p.img; document.getElementById('sheetName').textContent=p.name; document.getElementById('sheetPrice').textContent=fmtPrice(p.price); document.getElementById('sheetZaadCode').textContent=ussdDisplay('zaad',p.price); document.getElementById('sheetEdahabCode').textContent=ussdDisplay('edahab',p.price); document.getElementById('sheetZaadLink').href=ussdLink('zaad',p.price); document.getElementById('sheetEdahabLink').href=ussdLink('edahab',p.price); showSheetDial(); if(preMethod)document.getElementById('sheetMethod').value=preMethod; document.getElementById('payOverlay').classList.add('open'); document.body.style.overflow='hidden'; }
+function closePaySheet(){ document.getElementById('payOverlay').classList.remove('open'); document.body.style.overflow=''; }
+function handlePayOverlayClick(e){ if(e.target===document.getElementById('payOverlay')) closePaySheet(); }
+function showSheetDial(){ document.getElementById('sheetStepDial').style.display='block'; document.getElementById('sheetStepConfirm').style.display='none'; }
+function showSheetConfirm(){ document.getElementById('sheetStepDial').style.display='none'; document.getElementById('sheetStepConfirm').style.display='block'; }
+function onSheetDial(method){ setTimeout(()=>{showSheetConfirm();document.getElementById('sheetMethod').value=method;},500); }
+function submitDesktopOrder(){ const phone=document.getElementById('dcfPhone').value.trim(); const txn=document.getElementById('dcfTxn').value.trim(); const method=document.getElementById('dcfMethod').value; if(!phone){showToast('Please enter your phone number');return;} if(!txn){showToast('Please enter your Transaction ID');return;} if(!method){showToast('Please select a payment method');return;} if(!currentDetailProduct)return; const btn=document.getElementById('dcfBtn'); btn.textContent='Submitting…'; btn.disabled=true; const order={productName:currentDetailProduct.name,productImg:currentDetailProduct.img,productPrice:currentDetailProduct.price,customerPhone:phone,transactionId:txn,paymentMethod:method}; setTimeout(()=>{btn.textContent='✅ Confirm My Payment';btn.disabled=false;['dcfPhone','dcfTxn'].forEach(id=>document.getElementById(id).value='');document.getElementById('dcfMethod').value='';openWaConfirm(order);},600); }
+function submitMobileOrder(){ const phone=document.getElementById('sheetPhone').value.trim(); const txn=document.getElementById('sheetTxn').value.trim(); const method=document.getElementById('sheetMethod').value; if(!phone){showToast('Please enter your phone number');return;} if(!txn){showToast('Please enter your transaction ID');return;} if(!method){showToast('Please select a payment method');return;} if(!modalProduct)return; const order={productName:modalProduct.name,productImg:modalProduct.img,productPrice:modalProduct.price,customerPhone:phone,transactionId:txn,paymentMethod:method}; ['sheetPhone','sheetTxn'].forEach(id=>document.getElementById(id).value=''); document.getElementById('sheetMethod').value=''; closePaySheet(); openWaConfirm(order); }
+function openWaConfirm(order){ const mLabel=order.paymentMethod==='zaad'?'💚 Zaad':'🟠 eDahab'; document.getElementById('waImg').innerHTML=`<img src="${order.productImg}" alt="${order.productName}" style="width:100%;height:100%;object-fit:contain;padding:4px;" onerror="this.parentElement.innerHTML='📦';">`; document.getElementById('waProductName').textContent=order.productName; document.getElementById('waProductPrice').textContent=fmtPrice(order.productPrice); document.getElementById('waSummary').innerHTML=`<div class="wa-row"><span>Method</span><span>${mLabel}</span></div><div class="wa-row"><span>Ref / TIX</span><span>${order.transactionId}</span></div><div class="wa-row"><span>Phone</span><span>${order.customerPhone}</span></div>`; const msg=[`Hello Fitsom! I just made a payment.`,``,`📦 *Product:* ${order.productName}`,`💰 *Amount:* ${fmtPrice(order.productPrice)}`,`💳 *Method:* ${mLabel}`,`🔖 *Transaction:* ${order.transactionId}`,`📱 *Phone:* ${order.customerPhone}`,``,`Please confirm. Thank you!`].join('\n'); document.getElementById('waGoBtn').href=`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`; document.getElementById('waOverlay').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeWaConfirm(){ document.getElementById('waOverlay').classList.remove('open'); document.body.style.overflow=''; }
+function handleWaOverlayClick(e){ if(e.target===document.getElementById('waOverlay')) closeWaConfirm(); }
+
+// ══════════════════════════════════════════════════
+// MOBILE NAV
+// ══════════════════════════════════════════════════
+function openMobileNav(){ document.getElementById('mobileNavPanel').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeMobileNav(){ document.getElementById('mobileNavPanel').classList.remove('open'); document.body.style.overflow=''; }
+
+// ══════════════════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════════════════
+function showToast(msg){ const t=document.getElementById('toastMsg'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2800); }
+
+// ══════════════════════════════════════════════════
+// AUTH UI
+// ══════════════════════════════════════════════════
+let currentUser=null;
+function updateAuthUI(){ const gA=document.getElementById('authGuestArea'),uA=document.getElementById('authUserArea'),mG=document.getElementById('mobileAuthGuest'),mU=document.getElementById('mobileAuthUser'),aN=document.getElementById('navAdmin'),aMN=document.getElementById('mobileNavAdmin'); const isAdmin=localStorage.getItem('fitsom_role')==='admin'; if(currentUser){gA.style.display='none';uA.style.display='flex';mG.style.display='none';mU.style.display='block';const init=(currentUser.fullname||currentUser.email||'?').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);document.getElementById('userAvatarSm').textContent=init;document.getElementById('userNameDisplay').textContent=currentUser.fullname||currentUser.email;document.getElementById('mobileUserName').textContent='👋 Hi, '+(currentUser.fullname||currentUser.email);if(aN)aN.style.display=isAdmin?'flex':'none';if(aMN)aMN.style.display=isAdmin?'block':'none';}else{gA.style.display='flex';uA.style.display='none';mG.style.display='block';mU.style.display='none';if(aN)aN.style.display='none';if(aMN)aMN.style.display='none';} }
+function logoutUser(){ currentUser=null; localStorage.removeItem('fitsom_user'); localStorage.removeItem('fitsom_role'); updateAuthUI(); showToast('You have been logged out.'); }
+
+// ══════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════
+(function initApp(){
+  try{ const su=localStorage.getItem('fitsom_user'),sr=localStorage.getItem('fitsom_role'); if(su&&sr)currentUser=JSON.parse(su); }catch(e){localStorage.removeItem('fitsom_user');localStorage.removeItem('fitsom_role');currentUser=null;}
+  updateAuthUI(); updateCartBadge();
+  const alreadyLoggedIn=!!currentUser, skipped=!!sessionStorage.getItem('fitsom_fv_skipped');
+  if(!alreadyLoggedIn&&!skipped){ setTimeout(()=>{ const banner=document.createElement('div'); banner.id='fvBanner'; banner.style.cssText='position:fixed;bottom:0;left:0;right:0;z-index:8000;background:#111;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;gap:14px;flex-wrap:wrap;font-family:"Plus Jakarta Sans",sans-serif;animation:slideUp 0.4s ease;'; banner.innerHTML=`<style>@keyframes slideUp{from{transform:translateY(100%);}to{transform:translateY(0);}}</style><div style="font-size:0.85rem;">👋 <strong>Welcome to Fitsom!</strong> <span style="opacity:0.75;">Sign up for exclusive deals.</span></div><div style="display:flex;gap:9px;flex-shrink:0;"><a href="auth.html?tab=login" style="padding:8px 16px;border-radius:20px;border:1.5px solid rgba(255,255,255,0.3);color:#fff;font-size:0.8rem;font-weight:600;text-decoration:none;">Log In</a><a href="auth.html?tab=signup" style="padding:8px 16px;border-radius:20px;background:#fff;color:#111;font-size:0.8rem;font-weight:700;text-decoration:none;">Sign Up Free →</a><button onclick="document.getElementById('fvBanner').remove();sessionStorage.setItem('fitsom_fv_skipped','1');" style="background:none;border:none;color:rgba(255,255,255,0.4);font-size:1.1rem;cursor:pointer;padding:4px 6px;">✕</button></div>`; document.body.appendChild(banner); },1200); }
+  homeProducts=[...products]; renderHomePage(1);
+})();
+</script>
+</body>
+</html>
